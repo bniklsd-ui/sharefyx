@@ -10,13 +10,13 @@ down:
   - anker.json                                       # die Anker des Plans, maschinenlesbar (P11-W)
   - ../docs/concepts/PHASE10_5_CLOSEOUT_HANDOVER.md  # 📕 Einstieg, Vormerkungen
   - ../docs/concepts/phase10_5_editor_4_1_plan.md    # 📗 Befunde F1–F14, Verträge §4
-updated: 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot von 54, Gegenläufe kippen genau) | 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
+updated: 2026-11-14 (B1.2 gebaut: Plex Sans 16 px, Lesebreite 46rem, zwei Flächentöne, tote Teile weg, Randbefund behoben) | 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot von 54, Gegenläufe kippen genau) | 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
 ---
 # Phase 11 — Editor in Writer-Optik
 
 > **Auftrag:** der Editor sieht aus wie ein Word- oder Writer-Dokument, die Datei bleibt Markdown. Tabellen bearbeitet man
 > wie in Excel. Danach folgt die Oberfläche festen Regeln. Block 1 wird als **`v4.1.0`** ausgeliefert; Zwischenstände gehen
-> nur auf die Probe-Instanz. **Stand: B1.1 gebaut (Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf); B1.0 Writer-Probe steht; B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
+> nur auf die Probe-Instanz. **Stand: B1.2 gebaut (Schrift der Lesesicht, Lesebreite, zwei Flächentöne); B1.1 Ladeansicht, Rail-Fußzeile, Listenkopf; B1.0 Writer-Probe steht; B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
 
 ## Modulstatus
 
@@ -27,7 +27,7 @@ updated: 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot 
 | B0.3 | Probe-Instanz (zweiter Dienst auf dieser VM) | Claude Code + Nikinger | Code ✅ 2026-11-14, Ausführung beim Nikinger (Befehle unten) |
 | B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ✅ 2026-11-14 |
 | B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ✅ 2026-11-14 |
-| B1.2 | Typografie und Flächen 🖼 | Claude Code | ⬜ |
+| B1.2 | Typografie und Flächen 🖼 | Claude Code | ✅ 2026-11-14 |
 | B1.3 | Renderer-Fassade und Sicherheit (marked 18.1.3) | Ausführer | ⬜ |
 | B1.4 | Erweiterungen und Konformität | Ausführer | ⬜ |
 | B1.5 | Editor-Modus = Wahrheit | Ausführer | ⬜ |
@@ -58,17 +58,17 @@ updated: 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot 
 ## Abnahmestand
 
 **34 Zeilen** (P11-1–34), Kriterien wortgleich im Plan §4. Zählregel: ✅ erfüllt mit Beleg · ⚠️ erfüllt in anderer Form ·
-⬜ offen. **Summe: 4 ✅ · 0 ⚠️ · 30 ⬜ (von 34).**
+⬜ offen. **Summe: 7 ✅ · 0 ⚠️ · 27 ⬜ (von 34).**
 
 | # | Kurz | Stand | # | Kurz | Stand |
 |---|---|---|---|---|---|
-| 1 | INDEX dauerhaft entlastet | ✅ 10.149 B (≤ 32.960), `test_index_karten.py` | 18 | Tabelle nie breiter als der Container | ⬜ |
+| 1 | INDEX dauerhaft entlastet | ✅ 10.149 B (≤ 32.960), `test_index_karten.py` | 18 | Tabelle nie breiter als der Container | ✅ `tabelle_breite` grün, beide Browser |
 | 2 | Baseline im Head | ✅ Tabelle "Baseline B0.2" | 19 | Suchen und Ersetzen | ⬜ |
 | 3 | Probe-Instanz läuft | ⬜ Befehle im Head, Ausführung beim Nikinger | 20 | Ladeansicht ohne alte Notiz | ✅ `ladeansicht` grün, beide Browser |
 | 4 | Eine Wahrheit, GFM ≥ 95 % | ⬜ | 21 | Rail-Fußzeile fest | ✅ `rail_fest` grün, beide Browser |
-| 5 | Sicherheit zweischichtig | ⬜ | 22 | Zwei Flächentöne; Listenkopf | ⬜ Listenkopf ✅ (`listenkopf`), Flächen mit B1.2 |
+| 5 | Sicherheit zweischichtig | ⬜ | 22 | Zwei Flächentöne; Listenkopf | ✅ `flaechen` und `listenkopf` grün, beide Browser |
 | 6 | Editor-Modus ohne Widersprüche | ⬜ | 23 | Byte-Vertrag V1–V8 | ⬜ |
-| 7 | Schrift wie die Lesesicht | ⬜ | 24 | Budget, drei Korridore | ⬜ |
+| 7 | Schrift wie die Lesesicht | ✅ `schrift` grün, beide Browser | 24 | Budget, drei Korridore | ⬜ |
 | 8 | Keine Zeichen außerhalb des Cursor-Elements | ⬜ | 25 | Darstellungs-Gate | ⬜ |
 | 9 | Editor-Text = Lesesicht-Text | ⬜ | 26 | **Sichtung mit echten Notizen** | ⬜ |
 | 10 | Klick 100 %, Doppelklick, Ziehen | ⬜ | 27 | Live `v4.1.0` | ⬜ |
@@ -180,12 +180,15 @@ Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Z
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-14 (B1.1 gebaut: Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf)
+## Session stopped — 2026-11-14 (B1.2 gebaut: Schrift der Lesesicht, Lesebreite 46rem, zwei Flächentöne, tote Teile weg)
 
-**Ergebnis.** Die Zellen `ladeansicht`, `rail_fest`, `listenkopf` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 42 rot von 54, 0 Abweichungen); jeder der drei Gegenläufe kippt in beiden Browsern genau seine Zelle. Schrittbasis `a1a6eff`. P11-20 und P11-21 ✅, P11-22 bleibt ⬜ (Flächen-Teil mit B1.2, Listenkopf ✅).
-**Gebaut.** `loading.js`: Option `wechselKlasse`, gesetzt und entfernt im Zweig von `is-loading` · `editor.js` `selectItem`: `is-wechsel` nur bei `shellEl.dataset.view === "detail"` · `app.html`/`tree.js`: `#rail-scope` zwischen Baum und Konto, `renderScopeRow` schreibt dorthin · `app.css`: `.rail` `overflow: hidden`, `.rail__tree` scrollt allein, `.detail.is-wechsel`, `.list__head` mit `var(--bg-void)` und nicht mehr in den Glas-Sammelregeln (Feedback 5, P11-V). Tests: `test_b1_1_oberflaeche.py` (4); zwei alte Wächter nachgezogen (`test_static_routes.py` Listenkopf-Ton, `test_loading_state.py` Signatur). Spec: `GRUEN_SEIT`, `STAENDE`/`STAND` = B1.1, drei Gegenläufe `ohne_wechsel`, `rail_scrollt`, `kopf_glas` mit statischen Patches an einer Kopie.
-**Befund (behoben).** Das erste Nachher-Bild zeigte ein stehendes „#": `.sfx-active-line .cm-formatting` setzt `visibility: visible` und überstimmte `> *`. Die Regel trägt jetzt `.detail.is-wechsel .CodeMirror span.cm-formatting`. Die Zelle `ladeansicht` misst Text und Titel, nicht dieses Zeichen; sie blieb grün (Messlücke, B1.14 kann sie schärfen).
-**Bilder** (`docs/screenshots/p11_b1_1_*`, 2x, Claude Code hat jedes gelesen). `ladeansicht_vorher`: bei 450 ms steht die alte Notiz voll lesbar unter dem Streifengerüst · `_nachher`: dasselbe Gerüst auf leerem Grund, kein Text mehr · `rail_vorher`: bei 620 px Höhe läuft die Rail über, „Alle Items", Einstellungen und Abmelden sind nicht im Bild · `_nachher`: der Baum scrollt, „Alles / Alle Items", Einstellungen und Abmelden stehen fest unten · `listenkopf_vorher`: Kopf (Breadcrumb, Suche, Filter) als graublaue Glasfläche mit Rahmen über der schwarzen Liste · `_nachher`: derselbe Kopf schwarz wie Liste und Rail, nur der Trennstrich bleibt.
-**Messung.** `pytest` 2015 (2 rot im ersten Lauf: Signatur-Wächter und Anker-Dopplung, beide behoben und einzeln grün; kein zweiter Volllauf) · `doc_health` 0 · `ui_budget` 6/6 (238,6 / 74,0 / 253,8 KB) · Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt · `plan_anker.py` Exit 0 für alle offenen Schritte (Zeilen in `anker.json` sind um 3–5 Zeilen gewandert, Texte stimmen).
-**P11-33.** Sonnet 5.5, Effort medium, Wanduhr 18:21–18:55 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
-**Nächster Schritt.** B1.2 (Typografie und Flächen), Startauftrag im Head.
+**Ergebnis.** `schrift`, `flaechen`, `tabelle_breite` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 40 rot von 54, 0 Abweichungen); `klick30` 36/36 in beiden, `tastenkosten` Median 1,6 ms (Firefox 2) bei p95 3 ms. Die drei Gegenläufe `mono_zurueck`, `vier_toene`, `tabelle_ohne_scroll` kippen in beiden Browsern genau ihre Zelle (Belege je ≈ 6,5 KB, ohne Rohdaten). Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt (nur Zeitwerte und ein `cursor_draussen` 15→14 durch die neue Schrift). Schrittbasis `b009698`. P11-7, P11-18, P11-22 ✅.
+**Gebaut.** `app.css`: `.CodeMirror` Plex Sans `--fs-body`, Zeilenhöhe **26 px** (1,6 × 16 gerundet; das feste px bleibt, sonst springen Zeilen, der Wächter `test_knopfleiste_word` verlangt px), Überschriften `--fs-page/-title/-body`, `.cm-header` und `.cm-comment` mit `line-height: 0`, Code Plex Mono 13 px · `--lesebreite: 46rem` an `.CodeMirror-lines` (content-box, mittig), `.editor__textarea` und `.preview` (Padding-Formel) · `.preview:not(.sfx-tabelle) table` scrollt in sich · `--leiste`, `--panel-body` = `--editor-bg`, Kopfdaten und Anhängen auf `--leiste` (vorher fünf Töne, jetzt zwei) · tot: `#editor-preview`, `editorPreviewEl`, `.toolbar-btn--wide`. `editor.js`: `cm.refresh()` nach `document.fonts.ready` (V225; Abweichung vom Pfad „nur tote Teile“, anders nicht machbar). Tests: `test_b1_2_typografie.py` (7); nachgezogen: `test_static_routes.py` (zwei Leisten-Wächter), Docstring in `test_knopfleiste_word.py`. Spec: `GRUEN_SEIT`, Stand B1.2, drei Gegenläufe.
+**Randbefund (behoben).** Das abgeschnittene Zeichen war `.version-band__number` („v1“): `.CodeMirror` ist `position: relative` und lag über der Nummer, nur ein Strich am Rand blieb. Jetzt `z-index: 1`, `pointer-events: none`; im Bild steht „v1“ ganz. Die Nummer liegt im Rand links neben der Textspalte.
+**V225.** Sprung auf Zeile 1500 in `27_gross` landet im Bild (Zeile 1485–1513 sichtbar, Cursorzeile mittig), mit `cm.scrollIntoView` und mit `scrollTo(heightAtLine)`; Klicks 36/36.
+**Lesebreite 46rem** (736 px, rund 85 Zeichen): am Bild bleibt die breite Tabelle in beiden Sichten im Rahmen und scrollt, Absätze brechen ruhig um; Editor und Lesesicht haben gemessen die gleiche Spalte (736 px, Mitte um 6 px versetzt wegen des Editor-Randes). Lesesicht vorher 1312 px und Tabelle 1407 px.
+**Bilder** (`docs/screenshots/p11_b1_2_*`, 2x, jedes gelesen). `02_notiz_oben_vorher`: Plex Mono 13 px über die ganze Breite, Überschriften klein, links ein heller Randstreifen · `_nachher`: Plex Sans, Textspalte mittig, Überschriften 22/18/16, eine Fläche · `02_notiz_unten_vorher`: Tabellenende, Code und Schluss in Mono, links unten ein Strich · `_nachher`: Tabelle in der Spalte abgeschnitten (scrollt), Code Mono 13 px, „v1“ unten links · `27_gross_1500_vorher`/`_nachher`: Zeile 1296 mit Cursor mittig, Mono links gegen Plex Sans mittig · `lesesicht_vorher`: Text und Tabelle über die volle Breite · `_nachher`: Spalte 736 px, Tabelle begrenzt.
+**Befunde ohne Eingriff.** Listenebene 3 im Editor lila (CM-Standard `cm-keyword`, Theme in B1.5) · Lesesicht zeigt die Unterpunkte als Absatz „- Untergeordneter …“ (Vor-Escapen, B1.3) · `.cm-strong` 700 wird auf 620 der Variablenschrift begrenzt (wie die Lesesicht).
+**Messung.** `pytest` 2037 grün, 6:38 (nach der letzten Änderung; der erste Volllauf hatte zwei rote alte Leisten-Wächter, nachgezogen) · `doc_health` 0 · `ui_budget` 6/6 (239,8 / 74,0 / 255,0 KB) · `plan_anker.py` Exit 0 für alle offenen Schritte, B1.2 `erledigt`.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 18:57–19:34 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), Startauftrag im Head.

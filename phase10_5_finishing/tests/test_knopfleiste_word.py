@@ -196,7 +196,7 @@ def test_editor_line_height_is_a_fixed_length() -> None:
     Zeilenhoehe in **px**. Eine relative Angabe (`1.6`) waechst mit der Schrift — genau
     der Sprung, den der Nikinger nicht mehr sehen wollte. Die Groessen-Klassen tragen
     `line-height: 0`: sie tragen keine eigene Zeilenbox, die Grundlinie bleibt die der
-    Zeile, die Zeile bleibt 21 px."""
+    Zeile, die Zeile bleibt in ihrer festen Hoehe (21 px bis P10.5, seit P11 B1.2 26 px)."""
     css = re.sub(r"/\*.*?\*/", "", APP_CSS.read_text(encoding="utf-8"), flags=re.DOTALL)
     m = re.search(r"^\.CodeMirror\s*\{([^}]*)\}", css, flags=re.MULTILINE)
     assert m, ".CodeMirror fehlt im Stylesheet"

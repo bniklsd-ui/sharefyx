@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
+updated: 2026-11-14 (B1.2: Session-Block B1.1 rotiert) | 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,16 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (B1.1 gebaut: Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf)
+
+**Ergebnis.** Die Zellen `ladeansicht`, `rail_fest`, `listenkopf` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 42 rot von 54, 0 Abweichungen); jeder der drei Gegenläufe kippt in beiden Browsern genau seine Zelle. Schrittbasis `a1a6eff`. P11-20 und P11-21 ✅, P11-22 bleibt ⬜ (Flächen-Teil mit B1.2, Listenkopf ✅).
+**Gebaut.** `loading.js`: Option `wechselKlasse`, gesetzt und entfernt im Zweig von `is-loading` · `editor.js` `selectItem`: `is-wechsel` nur bei `shellEl.dataset.view === "detail"` · `app.html`/`tree.js`: `#rail-scope` zwischen Baum und Konto, `renderScopeRow` schreibt dorthin · `app.css`: `.rail` `overflow: hidden`, `.rail__tree` scrollt allein, `.detail.is-wechsel`, `.list__head` mit `var(--bg-void)` und nicht mehr in den Glas-Sammelregeln (Feedback 5, P11-V). Tests: `test_b1_1_oberflaeche.py` (4); zwei alte Wächter nachgezogen (`test_static_routes.py` Listenkopf-Ton, `test_loading_state.py` Signatur). Spec: `GRUEN_SEIT`, `STAENDE`/`STAND` = B1.1, drei Gegenläufe `ohne_wechsel`, `rail_scrollt`, `kopf_glas` mit statischen Patches an einer Kopie.
+**Befund (behoben).** Das erste Nachher-Bild zeigte ein stehendes „#": `.sfx-active-line .cm-formatting` setzt `visibility: visible` und überstimmte `> *`. Die Regel trägt jetzt `.detail.is-wechsel .CodeMirror span.cm-formatting`. Die Zelle `ladeansicht` misst Text und Titel, nicht dieses Zeichen; sie blieb grün (Messlücke, B1.14 kann sie schärfen).
+**Bilder** (`docs/screenshots/p11_b1_1_*`, 2x, Claude Code hat jedes gelesen). `ladeansicht_vorher`: bei 450 ms steht die alte Notiz voll lesbar unter dem Streifengerüst · `_nachher`: dasselbe Gerüst auf leerem Grund, kein Text mehr · `rail_vorher`: bei 620 px Höhe läuft die Rail über, „Alle Items", Einstellungen und Abmelden sind nicht im Bild · `_nachher`: der Baum scrollt, „Alles / Alle Items", Einstellungen und Abmelden stehen fest unten · `listenkopf_vorher`: Kopf (Breadcrumb, Suche, Filter) als graublaue Glasfläche mit Rahmen über der schwarzen Liste · `_nachher`: derselbe Kopf schwarz wie Liste und Rail, nur der Trennstrich bleibt.
+**Messung.** `pytest` 2015 (2 rot im ersten Lauf: Signatur-Wächter und Anker-Dopplung, beide behoben und einzeln grün; kein zweiter Volllauf) · `doc_health` 0 · `ui_budget` 6/6 (238,6 / 74,0 / 253,8 KB) · Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt · `plan_anker.py` Exit 0 für alle offenen Schritte (Zeilen in `anker.json` sind um 3–5 Zeilen gewandert, Texte stimmen).
+**P11-33.** Sonnet 5.5, Effort medium, Wanduhr 18:21–18:55 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.2 (Typografie und Flächen), Startauftrag im Head.
 
 ## Session stopped — 2026-11-14 (B1.0 gebaut: Korpus, Spec und Writer-Probe, Basislinie steht)
 

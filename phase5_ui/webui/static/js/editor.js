@@ -46,11 +46,8 @@ var fieldTagsEl;
 var fieldLinksEl;
 var editorToolbarEl;
 var editorTextareaEl;
-// P10.5, Block 11, Schritt 11.3 (ED-1): **unbenutzt seit dem Live-Editor.** Die Vorschau-
-// Paneele im Editor (getrenntes HTML) gibt es nicht mehr -- der Live-Editor ist die Ansicht
-// (Schritt 11.4 raeumt das Element aus dem Markup ab). Die **Lesesicht** fremder Items
-// rendert weiter ueber `markdown.js` (`roPreviewEl`).
-var editorPreviewEl;
+// [2026-11-14, P11 B1.2] Das tote Vorschau-Element des Editors ist abgeraeumt; die **Lesesicht**
+// fremder Items rendert ueber `markdown.js` (`roPreviewEl`).
 // P10.5, Block 11, Schritt 11.3 (ED-1): der **Live-Editor**. `cm` ist die CodeMirror-Instanz
 // (null = nicht geladen oder nicht ladbar). **Die Textarea ist der Notausgang** (ED-5, der
 // Rohmodus): solange `cm` null ist, traegt die Textarea den Text, und alle Zugriffe gehen
@@ -557,6 +554,12 @@ function _editorBereit() {
     // schon **beim Schreiben**, nicht erst in der Vorschau. Das ist der Unterschied
     // zwischen einem Format und einem Format, das man erst nach dem Speichern sieht.
     cm.addOverlay({ token: _formatOverlayToken });
+    // V225 (P11 B1.2): CM5 misst Zeichen- und Zeilenmasse einmal, mit der Schrift, die **gerade**
+    // da ist. Ist Plex Sans noch nicht geladen (`font-display: swap`), misst es mit der
+    // Ersatzschrift, und Klicks landen daneben. Nach dem Laden der Schriften neu messen.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (cm) cm.refresh(); });
+    }
     if (cm.getValue() !== text) cm.setValue(text);
     // Der Editor kann mitten im Tippen eintreffen — der Cursor bleibt, wo der Mensch war.
     try {
@@ -1076,7 +1079,6 @@ export function init() {
   fieldLinksEl = document.getElementById("field-links");
   editorToolbarEl = document.getElementById("editor-toolbar");
   editorTextareaEl = document.getElementById("editor-textarea");
-  editorPreviewEl = document.getElementById("editor-preview");
   saveButtonEl = document.getElementById("save-button");
   archiveButtonEl = document.getElementById("archive-button");
   closeButtonEl = document.getElementById("close-button");

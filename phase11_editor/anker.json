@@ -154,7 +154,7 @@
   ]
  },
  "B1.2": {
-  "status": "offen",
+  "status": "erledigt",
   "anker": [
    {
     "datei": "phase5_ui/webui/static/app.css",

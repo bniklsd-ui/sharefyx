@@ -248,11 +248,12 @@ _z("listenkopf", False, "B1.1", "P11-22", "F5/P11-V: der Listenkopf traegt Glas 
 
 #: Zellen, die ein Schritt gruen gemacht hat: Zelle -> Schritt. `basis` bleibt die Basislinie von B1.0 (Plan B1.0
 #: Nr. 4); erwartet **heute** (`ERWARTET_BASIS`) ist sie gruen, sobald ihr Schritt in `STAENDE` steht.
-GRUEN_SEIT = {"ladeansicht": "B1.1", "rail_fest": "B1.1", "listenkopf": "B1.1"}
+GRUEN_SEIT = {"ladeansicht": "B1.1", "rail_fest": "B1.1", "listenkopf": "B1.1",
+              "schrift": "B1.2", "flaechen": "B1.2"}
 
-STAENDE = ["B1.0", "B1.1"]
-STAND = "B1.1"
-BELEG_JE_STAND = {"B1.1": "p11_writer_probe.json"}
+STAENDE = ["B1.0", "B1.1", "B1.2"]
+STAND = "B1.2"
+BELEG_JE_STAND = {"B1.2": "p11_writer_probe.json"}
 
 ERWARTET_BASIS = {n: z["basis"] or GRUEN_SEIT.get(n) in STAENDE for n, z in ZELLEN.items()}
 
@@ -283,6 +284,21 @@ GEGENLAEUFE: dict[str, dict] = {
         ("  .overlay__panel,\n  .update-banner,\n  .toast {\n    background: var(--glass-bg);",
          "  .list__head,\n  .overlay__panel,\n  .update-banner,\n  .toast {\n    background: var(--glass-bg);")]},
         "kippt": ["listenkopf"]},
+    # B1.2 Rot-Proben (Plan B1.2): je ein Patch an einer **Kopie** der statischen Dateien (jeder Anker genau einmal).
+    #: Schrift zurueck auf Plex Mono: Absatz im Editor ist wieder Mono, die Lesesicht bleibt Sans.
+    "mono_zurueck": {"static": {"app.css": [
+        ("  font-family: var(--font-ui);\n  font-size: var(--fs-body);\n  /* **Feste Zeilenhoehe in px**",
+         "  font-family: var(--font-mono);\n  font-size: var(--fs-body);\n  /* **Feste Zeilenhoehe in px**")]},
+        "kippt": ["schrift"]},
+    #: Die Schreibflaeche wieder in einem eigenen Ton (#10151B): drei statt zwei Flaechentoene.
+    "vier_toene": {"static": {"app.css": [
+        ("  --panel-body:    var(--editor-bg);", "  --panel-body:    #10151B;")]},
+        "kippt": ["flaechen"]},
+    #: Das Widget ohne Begrenzung und ohne Scrollen: es waechst auf die Breite seiner Tabelle, ueber den Container hinaus.
+    "tabelle_ohne_scroll": {"static": {"app.css": [
+        ("  max-width: 100%;   /* nie breiter als die Textspalte (P11-18) */\n  overflow-x: auto;  /* breite Tabellen scrollen hier, nicht die Seite */\n",
+         "  width: max-content;\n")]},
+        "kippt": ["tabelle_breite"]},
 }
 
 

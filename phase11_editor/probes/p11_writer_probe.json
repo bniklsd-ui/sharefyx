@@ -1,6 +1,6 @@
 {
  "plan": "docs/concepts/phase11_editor_plan_block1.md B1.0",
- "stand": "B1.1",
+ "stand": "B1.2",
  "referenz": "p11_writer_probe.json",
  "gegenlauf": null,
  "soll": {
@@ -46,20 +46,20 @@
    "roh": {
     "schrift": {
      "h1": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 16.9
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 22
      },
      "h2": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 15.34
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 18
      },
      "h3": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 14.04
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 16
      },
      "absatz": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 13
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 16
      },
      "code": {
       "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -207,11 +207,11 @@
      ]
     },
     "kante": {
-     "absatz": 276,
+     "absatz": 558,
      "ueberschriften": {
-      "h1": 296,
-      "h2": 303,
-      "h3": 308
+      "h1": 578,
+      "h2": 588,
+      "h3": 598
      }
     },
     "kaestchen": {
@@ -282,18 +282,18 @@
       null
      ],
      "inhalt": [
-      292,
-      308,
-      324
+      568,
+      576,
+      584
      ]
     },
     "tabelle_breite": {
      "container": 1398,
      "huellen": [
       {
-       "breite": 1300,
+       "breite": 736,
        "scroll": 1407,
-       "client": 1300
+       "client": 736
       }
      ],
      "seite_breiter": false
@@ -301,19 +301,13 @@
     "flaechen": {
      "27,32,39": [
       ".editor__head",
-      ".panel__head"
-     ],
-     "20,24,29": [
       "#meta-panel.panel",
+      ".panel__head",
+      ".panel__head",
       ".editor__append"
      ],
-     "16,21,27": [
-      ".panel"
-     ],
-     "22,28,36": [
-      ".panel__head"
-     ],
      "12,16,23": [
+      ".panel",
       ".CodeMirror"
      ]
     },
@@ -518,8 +512,8 @@
      "marken": 4
     },
     "tastenkosten": {
-     "median": 2,
-     "p95": 2.899999998509884,
+     "median": 1.6000000089406967,
+     "p95": 3,
      "n": 60,
      "text_wie_vorher": true
     },
@@ -890,7 +884,7 @@
    "browser_version": "151.0.7922.34",
    "platte_bytes_zelle": "Eine Tabelle mit allen Randfaellen in den Zellen:\n\n| Name | Notiz | Verweis |\n|---|---|---|\n| Z\nalpha | beta | gamma |\n| delta | **fett** und `code` | [Notiz](#item/itm_0123abcd) |\n| eins | a \\| b | https://example.org |\n| zwei | Zeile<br>Umbruch | `a \\| b` |\n|  | leere Zelle | ende |\n\nDanach eine Tabelle ohne Aussen-Pipes und mit ungleich langen Zeilen:\n\nSpalte A | Spalte B\n--- | ---\neins | zwei\nnur eine\ndrei | vier | fuenf zu viel\n\nSchluss.\n",
    "zellen": {
-    "schrift": false,
+    "schrift": true,
     "marker_eingeklappt": false,
     "kante": false,
     "gleichtext": false,
@@ -942,11 +936,10 @@
     "suche_treffer_aufgedeckt": false,
     "ladeansicht": true,
     "rail_fest": true,
-    "flaechen": false,
+    "flaechen": true,
     "listenkopf": true
    },
    "rot": [
-    "schrift",
     "marker_eingeklappt",
     "kante",
     "gleichtext",
@@ -986,8 +979,7 @@
     "suche_findet_1500",
     "suche_alle_ein_undo",
     "suche_esc_laesst_editor_offen",
-    "suche_treffer_aufgedeckt",
-    "flaechen"
+    "suche_treffer_aufgedeckt"
    ],
    "abweichungen": [],
    "klickgenauigkeit": "36/36"
@@ -999,20 +991,20 @@
    "roh": {
     "schrift": {
      "h1": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 16.9
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 22
      },
      "h2": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 15.34
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 18
      },
      "h3": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 14.04
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 16
      },
      "absatz": {
-      "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-      "px": 13
+      "familie": "\"IBM Plex Sans Var\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "px": 16
      },
      "code": {
       "familie": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -1160,11 +1152,11 @@
      ]
     },
     "kante": {
-     "absatz": 276,
+     "absatz": 558,
      "ueberschriften": {
-      "h1": 296.9666748046875,
-      "h2": 304.54998779296875,
-      "h3": 310.79998779296875
+      "h1": 577.63330078125,
+      "h2": 585.8499755859375,
+      "h3": 593.2833251953125
      }
     },
     "kaestchen": {
@@ -1235,18 +1227,18 @@
       null
      ],
      "inhalt": [
-      291.6000061035156,
-      307.20001220703125,
-      322.79998779296875
+      568.1666870117188,
+      575.7333374023438,
+      583.2999877929688
      ]
     },
     "tabelle_breite": {
      "container": 1398,
      "huellen": [
       {
-       "breite": 1300,
+       "breite": 736,
        "scroll": 1359,
-       "client": 1300
+       "client": 736
       }
      ],
      "seite_breiter": false
@@ -1254,19 +1246,13 @@
     "flaechen": {
      "27,32,39": [
       ".editor__head",
-      ".panel__head"
-     ],
-     "20,24,29": [
       "#meta-panel.panel",
+      ".panel__head",
+      ".panel__head",
       ".editor__append"
      ],
-     "16,21,27": [
-      ".panel"
-     ],
-     "22,28,36": [
-      ".panel__head"
-     ],
      "12,16,23": [
+      ".panel",
       ".CodeMirror"
      ]
     },
@@ -1472,7 +1458,7 @@
     },
     "tastenkosten": {
      "median": 2,
-     "p95": 4,
+     "p95": 3,
      "n": 60,
      "text_wie_vorher": true
     },
@@ -1843,7 +1829,7 @@
    "browser_version": "153.0",
    "platte_bytes_zelle": "Eine Tabelle mit allen Randfaellen in den Zellen:\n\n| Name | Notiz | Verweis |\n|---|---|---|\n| Z\nalpha | beta | gamma |\n| delta | **fett** und `code` | [Notiz](#item/itm_0123abcd) |\n| eins | a \\| b | https://example.org |\n| zwei | Zeile<br>Umbruch | `a \\| b` |\n|  | leere Zelle | ende |\n\nDanach eine Tabelle ohne Aussen-Pipes und mit ungleich langen Zeilen:\n\nSpalte A | Spalte B\n--- | ---\neins | zwei\nnur eine\ndrei | vier | fuenf zu viel\n\nSchluss.\n",
    "zellen": {
-    "schrift": false,
+    "schrift": true,
     "marker_eingeklappt": false,
     "kante": false,
     "gleichtext": false,
@@ -1895,11 +1881,10 @@
     "suche_treffer_aufgedeckt": false,
     "ladeansicht": true,
     "rail_fest": true,
-    "flaechen": false,
+    "flaechen": true,
     "listenkopf": true
    },
    "rot": [
-    "schrift",
     "marker_eingeklappt",
     "kante",
     "gleichtext",
@@ -1939,8 +1924,7 @@
     "suche_findet_1500",
     "suche_alle_ein_undo",
     "suche_esc_laesst_editor_offen",
-    "suche_treffer_aufgedeckt",
-    "flaechen"
+    "suche_treffer_aufgedeckt"
    ],
    "abweichungen": [],
    "klickgenauigkeit": "36/36"

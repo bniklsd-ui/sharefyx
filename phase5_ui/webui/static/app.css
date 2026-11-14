@@ -69,6 +69,15 @@
    * dunkler"): eine Schreibfläche, die tiefer liegt als das Panel. Auf Dunkel gilt Hell —
    * die UI-Töne passen, die Format-Farben sind die hellen Tokens oben. */
   --editor-bg:     #0C1017;
+  /* P11 B1.2 (F2, P11-22): der Editor hat **zwei** Flaechentoene. Die Schreibflaeche ist
+   * `--editor-bg`; alles, was sie einrahmt (Kopf, Kopfdaten samt Kopf, Text-Kopf, Anhaengen),
+   * ist **eine** Leiste. Vorher waren es fuenf Toene (#1B2027, #14181D, #161C24, #10151B,
+   * #0C1017) -- jede Leiste ein eigener, ohne dass der Unterschied etwas bedeutete. */
+  --leiste:        var(--surface-raised);
+  /* P11 B1.2: die gemeinsame **Lesebreite** von Editor und Lesesicht (Spalte des Textes, ohne
+   * Rand). 46rem = 736 px bei 16 px Schrift, rund 85 Zeichen Plex Sans: breit genug fuer die
+   * Tabellen, die sonst frueh scrollen, schmal genug fuer eine ruhige Zeile. */
+  --lesebreite:    46rem;
   --editor-text:   var(--text);
   --editor-faint:  var(--text-faint);
   --editor-link:   var(--accent);
@@ -164,10 +173,10 @@
      --panel-meta-line = rgba(229,169,60,.22) == --warn bei 22 %) -- das verwechselte die
      Information „Kopfdaten" mit der Bedeutung „Warnung" (Befund 8). Nach Block F ist die
      Unterscheidung Layer-Höhe statt Farbton, und die meta-Linie ist die Standard-Haarlinie. */
-  --panel-body:    #10151B;
-  --panel-body-head: #161C24;
-  --panel-meta:    var(--surface);
-  --panel-meta-head: var(--surface-raised);
+  --panel-body:    var(--editor-bg);   /* P11 B1.2: war #10151B -- die Schreibflaeche ist EIN Ton */
+  --panel-body-head: var(--leiste);   /* war #161C24 */
+  --panel-meta:    var(--leiste);     /* war var(--surface) */
+  --panel-meta-head: var(--leiste);   /* war var(--surface-raised) */
   --panel-meta-line: var(--line);
 
   --btn-face-top:    #2A313A;
@@ -1514,7 +1523,11 @@ select.input:focus {
 .preview {
   flex: 1;
   overflow: auto;
-  padding: calc(var(--space) * 3);
+  /* P11 B1.2: die **Lesebreite**. Der Text steht in einer Spalte von hoechstens
+   * `--lesebreite`, mittig; der Rest ist Rand. Das Padding statt `max-width` am Inhalt, weil
+   * der Scrollbalken so am Rand der Flaeche bleibt und Bloecke mit eigenem `margin` (`p`, `h1`)
+   * sich nicht gegen `margin: auto` wehren. Schmaler als die Lesebreite: 24 px wie vorher. */
+  padding: calc(var(--space) * 3) max(calc(var(--space) * 3), calc((100% - var(--lesebreite)) / 2));
   line-height: 1.6;
 }
 
@@ -1549,6 +1562,9 @@ select.input:focus {
 .preview a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .preview hr { border: 0; border-top: 1px solid var(--line); margin: calc(var(--space) * 2) 0; }
 .preview table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+/* P11 B1.2 (P11-18): eine breite Tabelle scrollt **in sich** und ist nie breiter als die Spalte.
+ * Nicht im Editor-Widget (`.sfx-tabelle` ist selbst die scrollende Huelle, die Probe misst sie). */
+.preview:not(.sfx-tabelle) table { display: block; max-width: 100%; overflow-x: auto; }
 .preview td, .preview th {
   border: 1px solid var(--line-strong);
   padding: 6px 10px;
@@ -1602,7 +1618,7 @@ select.input:focus {
   padding: calc(var(--space) * 0.5) calc(var(--space) * 3) calc(var(--space) * 5);
   position: sticky;
   top: 0;
-  background: var(--surface-raised);
+  background: var(--leiste);
   z-index: 1;
 }
 
@@ -1920,7 +1936,6 @@ select.input:focus {
   transform: none;
   cursor: not-allowed;
 }
-.toolbar-btn--wide { font-family: var(--font-ui); padding: 0 10px; }
 
 .asset-strip {
   display: flex;
@@ -1974,6 +1989,12 @@ select.input:focus {
 .version-band.is-dirty { background: var(--accent); }
 .version-band.is-conflict { background: var(--warn); }
 .version-band__number {
+  /* P11 B1.2 (Randbefund): die Nummer stand **hinter** dem Editor -- `.CodeMirror` ist
+   * `position: relative` (Vendor-CSS) und liegt im Dokument spaeter, also ueber dem Band; vom
+   * „v1" blieb ein abgeschnittener Strich am Rand. `z-index` holt sie nach vorn; sie faengt
+   * keine Klicks. */
+  z-index: 1;
+  pointer-events: none;
   position: absolute;
   left: 9px;
   bottom: var(--space);
@@ -1994,13 +2015,11 @@ select.input:focus {
   font-size: 13px;
   line-height: 1.6;
   padding: calc(var(--space) * 2) calc(var(--space) * 3);
-  /* F21 (Phase 8 Block C C5, Plan §4.C5): Editor-Body zentriert auf 72ch, kein
-     Vollbreiten-Flattern mehr. `margin: 0 auto` im Flex-Container mit `flex: 1`
-     erzeugt symmetrische Ränder; `max-width` greift, sobald die Spalte breiter ist
-     als 72ch (etwa ab ~700px Detail-Spalte). Das Meta-Panel links (Versionsband
-     + Versions-Nummer) bleibt fest, der Body-Lesebereich folgt dem klassischen
-     Lesebreiten-Korridor (~65–75 Zeichen). */
-  max-width: 72ch;
+  /* F21 (Phase 8 Block C C5): Editor-Body zentriert, kein Vollbreiten-Flattern. `margin: 0 auto`
+     im Flex-Container mit `flex: 1` erzeugt symmetrische Raender. [2026-11-14, P11 B1.2] Die
+     Breite folgt jetzt dem Token `--lesebreite` (vorher 72ch), wie der Editor selbst und die
+     Lesesicht. Die Textarea ist nur der Notausgang vor dem Laden von CodeMirror. */
+  max-width: var(--lesebreite);
   margin: 0 auto;
 }
 .editor__textarea:focus { outline: none; }
@@ -2030,23 +2049,34 @@ select.input:focus {
   height: 100%;
   background: var(--editor-bg);
   color: var(--editor-text);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  /* **Feste Zeilenhoehe in px**, nicht `1.6` (P10.5 Block 13.1, 2026-10-25).
+  /* P11 B1.2 (P11-7): **dasselbe typografische System wie die Lesesicht** -- Plex Sans 16 px
+   * (`--fs-body`), Code in Plex Mono 13 px (`.cm-comment` unten), Ueberschriften 22/18/16 px.
+   * Vorher: Plex Mono 13 px und Ueberschriften 1,3/1,18/1,08 em. */
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  /* **Feste Zeilenhoehe in px**, nicht `1.6` (P10.5 Block 13.1, 2026-10-25; bleibt in P11).
    *
-   * Der Grund ist die **Schriftgroesse im Live-Editor**: eine Zeile, in der `[Text]{.gross}`
-   * steht, waere mit einer relativen Zeilenhoehe (`1.6`) 1,2-mal so hoch wie ihre Nachbarn —
-   * die Zeilen sprangen, und CM5 rechnet alle Zeilen mit **einer** gemessenen Texthoehe
-   * (`defaultTextHeight`, s. `vendor/codemirror/codemirror.min.js`). Mit einer **Laenge** in px
-   * erbt der span die Zeilenhoehe unveraendert: seine Zeilenbox bleibt 21 px, der Text wird
-   * groesser, die Zeile nicht. Das ist die Loesung des Sprungens — die Groesse wegzulassen
-   * waere die zweite, schlechtere Haelfte.
+   * CM5 rechnet alle Zeilen mit **einer** gemessenen Texthoehe (`defaultTextHeight`, s.
+   * `vendor/codemirror/codemirror.min.js`); eine Zeile, die wegen einer groesseren Schrift
+   * (Ueberschrift, `[Text]{.gross}`) hoeher waere als ihre Nachbarn, steht im DOM anders als im
+   * Modell, und die Zeilen darunter rutschen. Mit einer **Laenge** erbt jeder span dieselbe
+   * Zeilenhoehe -- seine Zeilenbox bleibt 26 px, der Text wird groesser, die Zeile nicht. Die
+   * spans mit anderer Schrift (Ueberschriften, Code, Groessen-Klassen) tragen zusaetzlich
+   * `line-height: 0`: keine eigene Zeilenbox, die Grundlinie bleibt die der Zeile.
    *
-   * 21 px = 13 px Schrift * 1.6 (der alte Wert, gerundet) — die Zeilenhoehe aendert sich also
-   * um 0,2 px gegenueber vorher, der Text springt nicht mehr. */
-  line-height: 21px;
+   * 26 px = 1,6 x 16 px (die Zeilenhoehe der Lesesicht, 25,6 px) auf volle Pixel gerundet: so
+   * liegt jede Zeile auf ganzen Pixeln, und `heightAtLine` ist ein exaktes Vielfaches. */
+  line-height: 26px;
 }
-.CodeMirror-lines { padding: calc(var(--space) * 2) calc(var(--space) * 3); }
+/* **Lesebreite** (P11 B1.2): die Textspalte ist hoechstens `--lesebreite` breit und steht mittig;
+ * Padding ausserhalb (`content-box`), damit die Spalte genau so breit ist wie der Text der
+ * Lesesicht (`.preview`). Schmaler als die Lesebreite fuellt sie die Flaeche wie vorher. */
+.CodeMirror-lines {
+  box-sizing: content-box;
+  max-width: var(--lesebreite);
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+}
 .CodeMirror-cursor { border-left: 2px solid var(--editor-text); }
 .CodeMirror-selected { background: var(--editor-select); }
 .CodeMirror-focused .CodeMirror-selected { background: var(--editor-select); }
@@ -2057,11 +2087,11 @@ select.input:focus {
   display: block;
   flex: none;
   padding: 0;
-  max-width: 100%;
-  overflow-x: auto;
+  max-width: 100%;   /* nie breiter als die Textspalte (P11-18) */
+  overflow-x: auto;  /* breite Tabellen scrollen hier, nicht die Seite */
   white-space: normal;
   font-family: var(--font-ui);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   line-height: 1.6;
   cursor: text;
 }
@@ -2070,22 +2100,27 @@ select.input:focus {
 /* Die Live-Darstellung: die Markdown-Zeichen bekommen die Optik der Ausgabe.
  *
  * **Die Ueberschriften tragen keine eigene Zeilenhoehe** (P10.5 Block 13.1, 2026-10-25):
- * sie erben die feste Hoehe von `.CodeMirror` (21 px). CM5 rechnet mit **einer** Zeilenhoehe
+ * sie erben die feste Hoehe von `.CodeMirror` (26 px). CM5 rechnet mit **einer** Zeilenhoehe
  * fuer alle Zeilen — eine Ueberschrift mit eigener, groesserer Zeilenhoehe waere im DOM
- * hoeher als im Modell, und die Zeilen darunter stuenden daneben. */
-.CodeMirror .cm-header { color: var(--editor-text); font-weight: 600; }
-.CodeMirror .cm-header-1 { font-size: 1.3em; }
-.CodeMirror .cm-header-2 { font-size: 1.18em; }
-.CodeMirror .cm-header-3 { font-size: 1.08em; }
+ * hoeher als im Modell, und die Zeilen darunter stuenden daneben. `line-height: 0` am span:
+ * keine eigene Zeilenbox (s. `.cm-md-s-*`).
+ * [2026-11-14, P11 B1.2] Die Groessen sind die der Lesesicht: h1 `--fs-page` 22 px, h2
+ * `--fs-title` 18 px, h3 und tiefer `--fs-body` 16 px, alle fett (600). */
+.CodeMirror .cm-header { color: var(--editor-text); font-weight: 600; line-height: 0; }
+.CodeMirror .cm-header-1 { font-size: var(--fs-page); }
+.CodeMirror .cm-header-2 { font-size: var(--fs-title); }
+.CodeMirror .cm-header-3,
 .CodeMirror .cm-header-4,
 .CodeMirror .cm-header-5,
-.CodeMirror .cm-header-6 { font-size: 1em; }
+.CodeMirror .cm-header-6 { font-size: var(--fs-body); }
 .CodeMirror .cm-strong { font-weight: 700; }
 .CodeMirror .cm-em { font-style: italic; }
 .CodeMirror .cm-link { color: var(--editor-link); text-decoration: underline; }
 .CodeMirror .cm-url { color: var(--editor-faint); }
 .CodeMirror .cm-quote { color: var(--editor-faint); font-style: italic; }
-.CodeMirror .cm-comment { color: var(--editor-faint); }
+/* Code (Codespan, Zaun): Plex Mono 13 px wie `.preview code` und `.preview pre`; `line-height: 0`,
+ * weil Mono neben Sans sonst die Zeile um einen Pixel anhebt. */
+.CodeMirror .cm-comment { color: var(--editor-faint); font-family: var(--font-mono); font-size: 13px; line-height: 0; }
 .CodeMirror .cm-formatting { color: var(--editor-faint); }
 /* Der Format-Overlay (ED-3): die Farbe des Textes, ohne Unterstreichung (das Markdown-
  * Modul hält `[Text]` fuer einen Verweis; die Farbe gehört dem Format). Nach `.cm-link`,
@@ -2101,13 +2136,13 @@ select.input:focus {
  * Editor getrennt bleiben.
  *
  * **`line-height: 0` ist der Trick gegen das Springen** (gemessen: ohne das war die Zeile
- * mit `[gross]` **22 px** hoch statt 21 px — der Sprung, den der Nikinger nicht mehr sehen
+ * mit `[gross]` **22 px** hoch statt der festen 21 px (damals) — der Sprung, den der Nikinger nicht mehr sehen
  * wollte). Eine groessere Schrift hebt die Grundlinie an, und die Zeilenbox waere dadurch
  * ~1 px hoeher; die Zeile darunter rueckte nach. Mit `line-height: 0` traegt der span
  * **keine eigene Zeilenbox** mehr: die Grundlinie bleibt die der Zeile, die **Glyphen**
  * sitzen genau so wie vorher (die Grundlinie bestimmt die Lage, nicht die Zeilenhoehe), und
- * die Zeile bleibt **21 px**. Der Text passt trotzdem hinein: bei 1,2 em (15,6 px Schrift)
- * liegt der Oberlapp bei 0,1 px — die fuehrende Reserve der 21-px-Zeile reicht. */
+ * die Zeile bleibt in ihrer festen Hoehe. [2026-11-14, P11 B1.2: jetzt 26 px bei 16 px Schrift;
+ * bei 1,2 em (19,2 px) bleibt reichlich Reserve — gemessen im Browser, alle Zeilen gleich hoch.] */
 .CodeMirror .cm-md-s-klein { font-size: .85em; line-height: 0; }
 .CodeMirror .cm-md-s-normal { font-size: 1em; line-height: 0; }
 .CodeMirror .cm-md-s-gross { font-size: 1.2em; line-height: 0; }
@@ -2204,7 +2239,7 @@ select.input:focus {
   gap: var(--space);
   border-top: 1px solid var(--line);
   padding: var(--space) calc(var(--space) * 3);
-  background: var(--surface);
+  background: var(--leiste);
 }
 .editor__append .input { flex: 1; }
 

@@ -1432,8 +1432,10 @@ def test_editor_head_is_sticky_with_the_list_head_background():
         f".editor__head braucht 'top: 0' -- sticky am oberen Rand des Detail-Slots. "
         f"Block: {head_body.strip()}"
     )
-    assert "var(--surface-raised)" in head_body, (
-        f".editor__head muss 'var(--surface-raised)' als Hintergrund tragen -- "
+    # P11 B1.2 (2026-11-14): die Leisten tragen den Token `--leiste` (= `var(--surface-raised)`, Wert
+    # unveraendert, geprueft in `phase11_editor/tests/test_b1_2_typografie.py`).
+    assert "var(--leiste)" in head_body, (
+        f".editor__head muss 'var(--leiste)' (= --surface-raised) als Hintergrund tragen -- "
         f"identisch zu .list__head, ein Layer im UI-Vokabular. "
         f"Block: {head_body.strip()}"
     )
@@ -1616,7 +1618,7 @@ def test_layer3_elements_keep_surface_tone():
     Geprüft werden die wichtigsten vier:
       - `.detail__graph` (die Karte im Detail-Slot, `--surface`)
       - `.update-banner` (transient am oberen Rand, `--surface-raised`)
-      - `.editor__head` (sticky Editor-Kopf, `--surface-raised`)
+      - `.editor__head` (sticky Editor-Kopf, `--leiste` = `--surface-raised`)
       - `.list__head` (sticky Listen-Kopf, seit P11 B1.1 `--bg-void`)
 
     Wer nach H-R.1 die Karte versehentlich auf `--bg-void` zieht (sie würde auf dem
@@ -1631,7 +1633,8 @@ def test_layer3_elements_keep_surface_tone():
     cases = (
         (".overview__graph", "var(--surface)"),
         (".update-banner", "var(--surface-raised)"),
-        (".editor__head", "var(--surface-raised)"),
+        # P11 B1.2: `--leiste` ist `var(--surface-raised)` (der eine Leistenton des Editors).
+        (".editor__head", "var(--leiste)"),
         # P11 B1.1 (2026-11-14, P11-V): der Listenkopf traegt den Ton seiner Flaeche (schwarz).
         (".list__head", "var(--bg-void)"),
     )
