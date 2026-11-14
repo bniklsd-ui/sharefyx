@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
+updated: 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,14 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (B0.2 fertig: Baseline gemessen, keine Abweichung vom Rahmen §8)
+
+**Ergebnis.** P11-2 ✅. Baseline am Stand `5e6a863` (vor dem Commit), Tabelle im Head unter "Baseline B0.2". Keine Zahl weicht von §8 ab, kein Befund.
+**Messung.** `pytest` 1972 grün, 0 rot (460,3 s, bereinigte Umgebung) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB) · Darstellungs-Probe Chromium 151 und Firefox 153 je 26 rot von 62, 0 Abweichungen. Beleg-Neulauf änderte nur Zeitwerte, zurückgesetzt. Probe lief gleichzeitig zur Suite; beide grün.
+**Geändert.** Nur Doku: Head (Modulstatus, Abnahme 2 ✅ von 34, Baseline-Tabelle), `anker.json` B0.2 erledigt, Größenangabe in `docs/INDEX.md`. Kein Code.
+**P11-33.** Sonnet 5.5, Effort medium, Wanduhr 16:10–16:20 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** **B0.3** (Probe-Instanz: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle für den Nikinger), Startauftrag oben.
 
 ## Session stopped — 2026-11-14 (B0.1 fertig: Karte in zwei Dateien geteilt, Wächter mit Gegenproben, E6 nachgezogen)
 

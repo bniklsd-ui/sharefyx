@@ -8,9 +8,15 @@ um (Plan §5 Step 7: „ERSETZT die P3-Fassung" — inhaltlich jetzt eine P4-Uni
 zweites Credential). `install_units.sh` bleibt P3-Eigentum, liest aber jetzt aus zwei
 Verzeichnissen; `UNIT_PATH`/`ALL_UNIT_PATHS` unten folgen dem, kein Test-Verhalten geändert,
 nur der Quellpfad.
+
+**[2026-11-14, P11 B0.3]:** die letzten Tests der Datei (`_hermetisch_installieren` und die Tests
+darunter) lassen `install_units.sh` hermetisch bis zum Ende laufen — Kopie von `scripts/` und aller
+drei `systemd/`-Ordner nach `tmp_path`, eigenes `local.env`, `SHAREFYX_SYSTEMD_DEST` = tmp und
+`SHAREFYX_SYSTEMCTL` = Stub, der seine Argumente protokolliert. Nie `/etc`, nie echtes `systemctl`.
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -196,7 +202,10 @@ def test_install_script_substitutes_the_staging_placeholders():
     """Ein Platzhalter, den `install_units.sh` nicht kennt, lässt das Skript beim nächsten Lauf
     mit „unaufgelöster Platzhalter" abbrechen — und zwar für ALLE Units, nicht nur die neue."""
     text = INSTALL_SCRIPT.read_text(encoding="utf-8")
-    for placeholder in ("__STAGING_PORT__", "__STAGING_DATA_ROOT__", "__STAGING_BASE_URL__"):
+    for placeholder in (
+        "__STAGING_PORT__", "__STAGING_DATA_ROOT__", "__STAGING_BASE_URL__",
+        "__STAGING_REPO_ROOT__", "__STAGING_VENV__",  # P11 B0.3
+    ):
         assert placeholder in text, placeholder
 
 
@@ -348,3 +357,82 @@ def test_install_script_ignores_comments_and_blank_lines(tmp_path):
     # Kommentar-/Leerzeile) — dieselbe Belegart wie die beiden Tests oben.
     assert "PUBLIC_BASE_URL ist in" in result.stderr
     assert "KEY=VALUE" not in result.stderr
+
+
+# --- P11 B0.3: Staging-Platzhalter und Unit-Filter, hermetisch bis zum Ende -----------------------
+
+_LOCAL_ENV_BASIS = (
+    "REPO_ROOT=/opt/test/current\nDATA_ROOT=/tmp/test-daten\nVENV=/opt/test/current/.venv\n"
+    "ALLOWED_HOSTS=127.0.0.1,node.example\nAUTH_MODE=oauth\nPUBLIC_BASE_URL=https://node.example\n"
+)
+
+
+def _hermetisch_installieren(tmp_path: Path, args: list[str], local_env_extra: str = ""):
+    """Läuft `install_units.sh` in einer Kopie unter `tmp_path` bis zum Ende. Rückgabe:
+    (Ergebnis, Zielordner, Stub-Protokoll als Liste von Zeilen). Die Umgebung ist bereinigt
+    (`SHAREFYX_*`, `SFX_*`, `SPACE_*`), nur die zwei Nähte werden gesetzt."""
+    repo = tmp_path / "repo"
+    shutil.copytree(REPO_ROOT / "phase3_edge" / "scripts", repo / "phase3_edge" / "scripts")
+    for d in SYSTEMD_DIRS:
+        shutil.copytree(d, repo / d.relative_to(REPO_ROOT))
+    (repo / "phase3_edge" / "local.env").write_text(_LOCAL_ENV_BASIS + local_env_extra, encoding="utf-8")
+    dest = tmp_path / "etc-systemd"
+    log = tmp_path / "systemctl.log"
+    stub = tmp_path / "systemctl-stub.sh"
+    stub.write_text(f'#!/usr/bin/env bash\necho "$*" >> "{log}"\n', encoding="utf-8")
+    stub.chmod(0o755)
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("SHAREFYX_", "SFX_", "SPACE_"))}
+    env["SHAREFYX_SYSTEMD_DEST"] = str(dest)
+    env["SHAREFYX_SYSTEMCTL"] = str(stub)
+    result = subprocess.run(
+        ["bash", str(repo / "phase3_edge" / "scripts" / "install_units.sh"), *args],
+        capture_output=True, text=True, env=env,
+    )
+    calls = log.read_text(encoding="utf-8").splitlines() if log.exists() else []
+    return result, dest, calls
+
+
+def test_staging_unit_uses_the_staging_repo_and_venv_placeholders():
+    text = (REPO_ROOT / "phase5_ui" / "systemd" / "sharefyx-staging.service").read_text(encoding="utf-8")
+    assert "__REPO_ROOT__" not in text and "__VENV__" not in text
+    assert "WorkingDirectory=__STAGING_REPO_ROOT__" in text
+    assert "ExecStart=__STAGING_VENV__/bin/python __STAGING_REPO_ROOT__/phase2_mcp/scripts/serve.py" in text
+
+
+def test_install_script_with_filter_installs_only_the_named_unit(tmp_path):
+    result, dest, calls = _hermetisch_installieren(
+        tmp_path, ["sharefyx-staging.service"],
+        "STAGING_REPO_ROOT=/opt/test/staging\nSTAGING_VENV=/opt/test/staging/.venv\n",
+    )
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in dest.iterdir()) == ["sharefyx-staging.service"]
+    assert calls == ["daemon-reload"]  # kein enable, kein start, nichts an sharefyx-mcp
+    text = (dest / "sharefyx-staging.service").read_text(encoding="utf-8")
+    assert "WorkingDirectory=/opt/test/staging\n" in text
+    assert "ExecStart=/opt/test/staging/.venv/bin/python /opt/test/staging/phase2_mcp/scripts/serve.py" in text
+    assert "Documentation=file:///opt/test/staging/phase5_ui/CLAUDE.md" in text
+    assert "Environment=SPACE_DATA_ROOT=/tmp/test-daten-staging" in text  # Vorgabe wie bisher
+    assert "__" not in "".join(l for l in text.splitlines() if "__" in l and not l.startswith("#"))
+
+
+def test_install_script_staging_unit_defaults_to_repo_root_and_venv(tmp_path):
+    """Ohne die zwei Zeilen in `local.env` rendert die Staging-Unit wie vor B0.3."""
+    result, dest, _ = _hermetisch_installieren(tmp_path, ["sharefyx-staging.service"])
+    assert result.returncode == 0, result.stderr
+    text = (dest / "sharefyx-staging.service").read_text(encoding="utf-8")
+    assert "WorkingDirectory=/opt/test/current\n" in text
+    assert "ExecStart=/opt/test/current/.venv/bin/python /opt/test/current/phase2_mcp/scripts/serve.py" in text
+
+
+def test_install_script_without_filter_installs_all_units_and_enables_mcp(tmp_path):
+    result, dest, calls = _hermetisch_installieren(tmp_path, [])
+    assert result.returncode == 0, result.stderr
+    assert sorted(p.name for p in dest.iterdir()) == sorted({p.name for p in ALL_UNIT_PATHS})
+    assert calls == ["daemon-reload", "enable --now sharefyx-mcp.service"]
+
+
+def test_install_script_unknown_unit_aborts_before_writing_anything(tmp_path):
+    result, dest, calls = _hermetisch_installieren(tmp_path, ["gibt-es-nicht.service"])
+    assert result.returncode == 1
+    assert "gibt-es-nicht.service" in result.stderr
+    assert not dest.exists() and calls == []

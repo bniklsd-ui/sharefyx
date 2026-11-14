@@ -29,7 +29,7 @@
   "anker": []
  },
  "B0.3": {
-  "status": "offen",
+  "status": "erledigt",
   "anker": [
    {
     "datei": "phase3_edge/scripts/install_units.sh",

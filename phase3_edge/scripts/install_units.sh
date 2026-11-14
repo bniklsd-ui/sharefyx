@@ -22,7 +22,15 @@
 # bräche dieses Skript auf jeder bestehenden Installation ab, sobald die neue Unit dazukommt.
 # Ebenfalls neu hier: `sharefyx-authbackup.{service,timer}` (P5-R) — keine eigenen Platzhalter.
 #
-# Aufruf: sudo phase3_edge/scripts/install_units.sh
+# **[2026-11-14, P11 B0.3]:** zwei weitere OPTIONALE Platzhalter, `__STAGING_REPO_ROOT__` und
+# `__STAGING_VENV__` (Vorgabe: `REPO_ROOT` und `VENV`) — die Probe-Instanz läuft aus einem eigenen
+# Release-Link (`/opt/sharefyx/staging`), nicht aus dem der Produktion. Ohne die zwei Zeilen in
+# `local.env` rendert alles wie vorher. Dazu ein **Unit-Filter**: mit Argumenten werden nur die
+# genannten Units installiert (`sharefyx-staging.service`), `enable --now sharefyx-mcp.service` läuft
+# dann NICHT — die Produktion wird weder neu geschrieben noch angefasst. Zwei Nähte für Tests:
+# `SHAREFYX_SYSTEMD_DEST` (Ziel statt /etc/systemd/system) und `SHAREFYX_SYSTEMCTL` (Stub).
+#
+# Aufruf: sudo phase3_edge/scripts/install_units.sh [<unit> …]
 
 set -euo pipefail
 
@@ -31,7 +39,8 @@ PHASE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 REPO_DIR="$(cd "$PHASE_DIR/.." && pwd)"
 LOCAL_ENV="$PHASE_DIR/local.env"
 SYSTEMD_SRCS=("$PHASE_DIR/systemd" "$REPO_DIR/phase4_auth/systemd" "$REPO_DIR/phase5_ui/systemd")
-SYSTEMD_DEST="/etc/systemd/system"
+SYSTEMD_DEST="${SHAREFYX_SYSTEMD_DEST:-/etc/systemd/system}"
+SYSTEMCTL="${SHAREFYX_SYSTEMCTL:-systemctl}"
 
 if [[ ! -f "$LOCAL_ENV" ]]; then
   echo "ABBRUCH: $LOCAL_ENV fehlt. cp phase3_edge/local.env.example phase3_edge/local.env, dann ausfüllen." >&2
@@ -80,6 +89,10 @@ done
 STAGING_PORT="${STAGING_PORT:-8766}"
 STAGING_DATA_ROOT="${STAGING_DATA_ROOT:-${DATA_ROOT}-staging}"
 STAGING_BASE_URL="${STAGING_BASE_URL:-${PUBLIC_BASE_URL}:${STAGING_PORT}}"
+# [2026-11-14, P11 B0.3] Die Probe-Instanz läuft aus eigenem Release-Link; ohne die zwei Zeilen in
+# local.env bleibt die Staging-Unit, wie sie war (Release der Produktion).
+STAGING_REPO_ROOT="${STAGING_REPO_ROOT:-${REPO_ROOT}}"
+STAGING_VENV="${STAGING_VENV:-${VENV}}"
 
 shopt -s nullglob
 units=()
@@ -87,6 +100,30 @@ for src in "${SYSTEMD_SRCS[@]}"; do
   units+=("$src"/*.service "$src"/*.timer)
 done
 shopt -u nullglob
+
+# [2026-11-14, P11 B0.3] Unit-Filter: nur die genannten Units installieren. Ein unbekannter Name
+# bricht ab, bevor irgendetwas geschrieben wird.
+filtered=0
+if [[ $# -gt 0 ]]; then
+  filtered=1
+  wanted=("$@")
+  selected=()
+  for want in "${wanted[@]}"; do
+    found=""
+    for unit in "${units[@]}"; do
+      if [[ "$(basename "$unit")" == "$want" ]]; then
+        found="$unit"
+        break
+      fi
+    done
+    if [[ -z "$found" ]]; then
+      echo "ABBRUCH: Unit '$want' gibt es in keinem Quellverzeichnis (${SYSTEMD_SRCS[*]})." >&2
+      exit 1
+    fi
+    selected+=("$found")
+  done
+  units=("${selected[@]}")
+fi
 
 if [[ ${#units[@]} -eq 0 ]]; then
   echo "ABBRUCH: keine Unit-Dateien in ${SYSTEMD_SRCS[*]} gefunden." >&2
@@ -108,6 +145,8 @@ for unit in "${units[@]}"; do
     -e "s#__STAGING_PORT__#${STAGING_PORT}#g" \
     -e "s#__STAGING_DATA_ROOT__#${STAGING_DATA_ROOT}#g" \
     -e "s#__STAGING_BASE_URL__#${STAGING_BASE_URL}#g" \
+    -e "s#__STAGING_REPO_ROOT__#${STAGING_REPO_ROOT}#g" \
+    -e "s#__STAGING_VENV__#${STAGING_VENV}#g" \
     -e "s#__LEGACY_ORIGIN__#${LEGACY_ORIGIN:-}#g" \
     -e "s#__LEGACY_UNTIL__#${LEGACY_UNTIL:-}#g" \
     "$unit" > "$dest"
@@ -120,8 +159,13 @@ for unit in "${units[@]}"; do
   echo "installiert: $dest"
 done
 
-systemctl daemon-reload
-systemctl enable --now sharefyx-mcp.service
+$SYSTEMCTL daemon-reload
+if [[ "$filtered" == "1" ]]; then
+  echo "Unit-Filter aktiv: nur ${#units[@]} Unit(s) installiert; sharefyx-mcp.service weder neu" \
+       "geschrieben noch gestartet (kein enable --now)."
+  exit 0
+fi
+$SYSTEMCTL enable --now sharefyx-mcp.service
 
 echo "sharefyx-mcp.service installiert und gestartet."
 echo "Credential-Dateien (/etc/sharefyx/spaces.cred, /etc/sharefyx/auth-users.cred) sind NICHT" \
