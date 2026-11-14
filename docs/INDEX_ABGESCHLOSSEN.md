@@ -182,7 +182,7 @@ updated: 2026-11-14 (angelegt — P11 B0.1: die Abschnitte der abgeschlossenen P
 - [docs/concepts/P2_ADAPTER_ABNAHME_2026-07-26.md](./concepts/P2_ADAPTER_ABNAHME_2026-07-26.md) — 📕 ~11KB · Abnahmeprotokoll über den echten Custom Connector, 21/21 Prüfungen, beide Befunde behoben (B1, B2 — siehe Nachtrag)
 - [phase2_mcp/SESSIONS_ARCHIVE.md](../phase2_mcp/SESSIONS_ARCHIVE.md) — 📦 ~38KB · acht archivierte Session-Blöcke (Step 0–7), verbatim, newest-first
 - [docs/concepts/PHASE2_CLOSEOUT_HANDOVER.md](./concepts/PHASE2_CLOSEOUT_HANDOVER.md) — 📕 ~11KB · Abschluss-Handover P2→P3: Status, Delta seit dem P1-Handover, offene Entscheidungen für die Exposure-Phase, [VERIFY]-Bilanz V1–V9
-- [phase1_storage/CLAUDE.md](../phase1_storage/CLAUDE.md) — 📗 **20.889 B — wieder unter dem 40-KiB-Softcap** · **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
+- [phase1_storage/CLAUDE.md](../phase1_storage/CLAUDE.md) — 📗 **24.407 B — wieder unter dem 40-KiB-Softcap** · **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
 - [docs/concepts/phase1_storage_plan.md](./concepts/phase1_storage_plan.md) — 📕 ~15KB · ausführungsreifer P1-Plan (Entscheidungen A–H, Steps 0–7)
 - [phase1_storage/SESSIONS_ARCHIVE.md](../phase1_storage/SESSIONS_ARCHIVE.md) — 📦 ~27KB · archivierte Session-stopped-Blöcke, verbatim, newest-first
 - [phase1_storage/CONTRACTS_ARCHIVE.md](../phase1_storage/CONTRACTS_ARCHIVE.md) — 📦 ~32KB · **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
