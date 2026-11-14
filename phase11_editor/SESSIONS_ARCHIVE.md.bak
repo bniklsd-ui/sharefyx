@@ -1,0 +1,31 @@
+---
+status: archive
+purpose: L3-Archiv der älteren Session-Blöcke des Phase-11-Heads — verbatim, newest-first
+read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebraucht wird
+detail: L3
+up: ./CLAUDE.md
+down:
+updated: 2026-11-14 (angelegt und ersten Block rotiert — P11 B0.1: Voraussetzung der Rotation `scripts/rotate_session_block.sh phase11_editor`; der Planungsblock vom 2026-11-14 ist der erste Eintrag)
+---
+# Phase 11 — Session-Archiv
+
+Hier stehen die älteren `## Session stopped`-Blöcke des Phase-11-Heads, **verbatim** und
+newest-first — der neueste Block steht im Head (`./CLAUDE.md`), dieser Abschnitt trägt die Chronik.
+
+**Warum es ein Archiv gibt:** die Doc-Layers-Konvention verlangt genau **einen** Session-Block pro
+Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer einen älteren Block
+sucht, findet ihn hier — nicht im Head.
+
+**Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (Planung P11 fertig: Plan in zwei Dateien, 111 Anker geprüft, nichts am Produkt gebaut)
+
+**Ergebnis.** P11 ist geplant: Rahmen `docs/concepts/phase11_editor_plan.md` (Locks P11-A–W, Abnahme P11-1–34, `[VERIFY]` V220–V235, Bedarf an Eurofleet, Fehlbilder) und Schritte `docs/concepts/phase11_editor_plan_block1.md` (B0.1–B0.3, B1.0–B1.16, je mit Ankern, Tests, Rot-Probe und Startauftrag). 111 Anker in `anker.json`, jeder genau einmal (`scripts/plan_anker.py`, Wächter `tests/test_plan_anker.py`).
+**Entschieden (Nikinger 2026-11-13).** Zuschnitt angenommen · CodeMirror 5 bleibt, Zeichen werden eingeklappt · Tabellen „wie in Excel" · Abnahmezeilen für die Writer-Optik · Ausführer: beide · Probe-Instanz als zweiter Dienst auf dieser VM, vor dem ersten Editor-Deploy · Deploy-Logik bleibt im Repo · E6–E9, E11, E12 nach Empfehlung · Feedback-Ablage nur für den Nikinger, auf der VM · Feedback 1/3/5 erst mit `v4.1.0` · INDEX dauerhaft teilen.
+**Gemessen.** `main@1128fdb` (2026-11-12): `pytest` 1938 grün, 1 rot (die damals unversionierte Notiz) · `doc_health` 1 · `ui_budget` 6/6 (238,1 / 74,0 KB) · Darstellungs-Probe 26 rot von 62, beide Browser. Prototyp Einklappen (2026-11-13): Klick 19/19, Bytes gleich, 5,0–6,1 ms je Taste, Mausregel nötig; Raster machbar in beiden Browsern. Die Prototypen liegen nicht im Repo. Arbeitsbaum mit dem Plan (2026-11-14): `pytest` 1965 grün, 0 rot · `doc_health` 0.
+**Abschluss-Durchgang (2026-11-14, Claude Code; die Planungssitzung endete am Limit vor dem Commit).** Am Code und an den npm-Quellen nachgeprüft und eingearbeitet: B0.3-Befehle (Update-Log-Gate der Probe-Instanz, `health_gate --current-link`, Unit-Filter statt Neuschreiben aller Units, `authctl.py invite <space>`) · CM5 verschmilzt gleiche `+`-Ursprünge binnen 1250 ms zu einem Undo-Schritt (`changeGeneration(true)`) · Esc und Link-Klick im Raster · überlappende Klapp-Bereiche werfen · `tabellen.js:175` gegen das `\n` am Ende der marked-Ausgabe · marked und `searchcursor` ohne Netz aus dem npm-Cache · zwei zahnlose Undo-Gegenläufe (B1.10, B1.12) über einen Ursprung ohne `+` scharf gemacht · B1.13 ausgeplant (der Glyphen-Teil braucht Netz) · Haushalt-Befunde in B0.1 Nr. 8 · `rotate_session_block.sh` braucht `SESSIONS_ARCHIVE.md` → B0.1 Nr. 9 · 22 neue Anker.
+**Entschieden (Nikinger 2026-11-14).** Push von `7d0b592` · Lesart „wie in Excel" (P11-G) bestätigt · V227: dieselbe DEK-Datei bleibt · Regelkandidat „Sichtung zuerst als Bild an der Wegwerf-Instanz" kommt beim Closeout P11 in die Wurzel · B1.13: die zwei Font-Downloads sind freigegeben · Feedback 5 = Variante A (Kopf schwarz wie Liste und Rail, ohne Glas), am Vergleichsbild der Wegwerf-Instanz · alle fünf alten Branches gelöscht, lokal und auf `origin` (`hotfix-b1` steckt inhaltlich in `main`, die anderen waren gemergt oder überholt) · **C-Schritte baut Claude Code als Sonnet-5.5-Agenten, einzeln nacheinander, gestartet aus der Planungssitzung; Effort je Schritt, Standard medium, bis high freigegeben.**
+**Advisor.** Planung: zwei Durchgänge als Review-Agent (Renderer zuerst, Zell-Bearbeitung im Quelltext, Zelle `gleichtext`). Abschluss-Durchgang ohne Advisor (Nikinger 2026-11-14).
+**Mit diesem Commit.** Plan, Head, Anker-Werkzeug und Wächter, eurofleet-Notiz mit INDEX-Zeile, ROADMAP-Zeile P11, Wurzel-„Current state"; zwei alte Kartenzeilen verbatim ins Kürzungs-Archiv (die dauerhafte Lösung ist B0.1).
+**Nächster Schritt.** **B0.1** (Claude Code), Startauftrag oben. Vorher beim Nikinger: den Bedarf an Eurofleet weiterreichen (Abschnitt „Offen beim Nikinger").
+

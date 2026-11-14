@@ -10,20 +10,20 @@ down:
   - anker.json                                       # die Anker des Plans, maschinenlesbar (P11-W)
   - ../docs/concepts/PHASE10_5_CLOSEOUT_HANDOVER.md  # 📕 Einstieg, Vormerkungen
   - ../docs/concepts/phase10_5_editor_4_1_plan.md    # 📗 Befunde F1–F14, Verträge §4
-updated: 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
+updated: 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
 ---
 # Phase 11 — Editor in Writer-Optik
 
 > **Auftrag:** der Editor sieht aus wie ein Word- oder Writer-Dokument, die Datei bleibt Markdown. Tabellen bearbeitet man
 > wie in Excel. Danach folgt die Oberfläche festen Regeln. Block 1 wird als **`v4.1.0`** ausgeliefert; Zwischenstände gehen
-> nur auf die Probe-Instanz. **Stand: B0.1 gebaut (Doku-Karte geteilt); am Produkt ist nichts gebaut.**
+> nur auf die Probe-Instanz. **Stand: B0.2 gemessen (Baseline im Head); am Produkt ist nichts gebaut.**
 
 ## Modulstatus
 
 | Schritt | Inhalt | Wer | Status |
 |---|---|---|---|
 | B0.1 | Haushalt: INDEX teilen, Doku-Code-Durchgang | Claude Code | ✅ 2026-11-14 |
-| B0.2 | Baseline der Aufzeichnung | Claude Code | ⬜ |
+| B0.2 | Baseline der Aufzeichnung | Claude Code | ✅ 2026-11-14 |
 | B0.3 | Probe-Instanz (zweiter Dienst auf dieser VM) | Claude Code + Nikinger | ⬜ |
 | B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ⬜ |
 | B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ⬜ |
@@ -58,12 +58,12 @@ updated: 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahm
 ## Abnahmestand
 
 **34 Zeilen** (P11-1–34), Kriterien wortgleich im Plan §4. Zählregel: ✅ erfüllt mit Beleg · ⚠️ erfüllt in anderer Form ·
-⬜ offen. **Summe: 1 ✅ · 0 ⚠️ · 33 ⬜ (von 34).**
+⬜ offen. **Summe: 2 ✅ · 0 ⚠️ · 32 ⬜ (von 34).**
 
 | # | Kurz | Stand | # | Kurz | Stand |
 |---|---|---|---|---|---|
 | 1 | INDEX dauerhaft entlastet | ✅ 10.149 B (≤ 32.960), `test_index_karten.py` | 18 | Tabelle nie breiter als der Container | ⬜ |
-| 2 | Baseline im Head | ⬜ | 19 | Suchen und Ersetzen | ⬜ |
+| 2 | Baseline im Head | ✅ Tabelle "Baseline B0.2" | 19 | Suchen und Ersetzen | ⬜ |
 | 3 | Probe-Instanz läuft | ⬜ | 20 | Ladeansicht ohne alte Notiz | ⬜ |
 | 4 | Eine Wahrheit, GFM ≥ 95 % | ⬜ | 21 | Rail-Fußzeile fest | ⬜ |
 | 5 | Sicherheit zweischichtig | ⬜ | 22 | Zwei Flächentöne; Listenkopf | ⬜ |
@@ -94,6 +94,19 @@ Die acht Bedarfe mit Termin stehen im Plan §5. Dazu aus dem Closeout §6 Nr. 15
 - Ollama braucht ein abgeleitetes Modell mit `num_ctx 16384`.
 - `opencode run` liest stdin: mit `</dev/null` aufrufen.
 - `/tmp/opencode` regelmäßig räumen.
+
+## Baseline B0.2
+
+Gemessen am Stand `5e6a863` (nach B0.1, vor dem B0.2-Commit), 2026-11-14, bereinigte Umgebung, Wegwerf-Instanz. Gegen Rahmen §8: **keine Abweichung**.
+
+| Messung | Wert | Rahmen §8 |
+|---|---|---|
+| `pytest` | **1972 grün, 0 rot** (460,3 s; lief parallel zur Probe) | 1939 + neue Wächter grün, 0 rot ✓ |
+| `doc_health` | **0 Befunde** | 0 ✓ |
+| `ui_budget` | **6/6 OK**: Liste roh 28,7 von 64 KB · Liste gzip 1,4 von 12 KB · Einzel-Item 0,7 von 8 KB · Erstaufruf 238,1 von 250 KB · Editor nachgeladen 74,0 von 80 KB · bis interaktiv 253,2 von 400 KB | 6/6, 238,1 / 74,0 / 253,2 ✓ |
+| Darstellungs-Probe `--browser=beide` | Chromium 151.0.7922.34 **26 rot von 62**, Firefox 153.0 **26 rot von 62**, je 0 Abweichungen vom Stand S2 | 26 von 62, 0 ✓ |
+
+Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Zeitwerte (Median, p95, Zeichenzeiten), per `git checkout` zurückgesetzt.
 
 ## Startaufträge
 
@@ -131,12 +144,10 @@ Die acht Bedarfe mit Termin stehen im Plan §5. Dazu aus dem Closeout §6 Nr. 15
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-14 (B0.1 fertig: Karte in zwei Dateien geteilt, Wächter mit Gegenproben, E6 nachgezogen)
+## Session stopped — 2026-11-14 (B0.2 fertig: Baseline gemessen, keine Abweichung vom Rahmen §8)
 
-**Ergebnis.** P11-1 ✅. `docs/INDEX.md` 37.956 → **10.149 B** (Grenze 32.960), neu `docs/INDEX_ABGESCHLOSSEN.md` (**32.577 B**, 📦-Kopf): elf Abschnitte verbatim per `move_sections.py` (Phase 10, 10.5, 8.6, 8.5, 9, 8, 7, 6, 6.5, Completed phases, Concept docs), Überschrift und Zeiger bleiben; `## `-Zeilen 15 (Karte 1: vier echte + elf Zeiger) und 11 (Karte 2). `doc_health._read_index_lines` liest beide Karten (zweite optional), `check_index_lines` nennt beide Dateien. Neu `phase11_editor/tests/test_index_karten.py` (Reserve, genau eine Zeile in einer Karte, `doc_health` liest beide; Gegenproben: in beiden, in keiner, je in einer, zweite Karte fehlt). `phase11_editor/SESSIONS_ARCHIVE.md` angelegt, Planungsblock rotiert (Skript).
-**Wächter angepasst (mit Absicht, Plan: vorher auflisten).** `test_index_shortening` (Karte wird für den Rundeweg wieder zusammengesetzt) · `test_register_archive` (Zeile des Registers) · `test_doc_rotations` · `test_index_archive` (Zeiger-Tests lesen beide Karten) · `test_acceptance_numbers`: P9-3/V145 nennen die Größe der **ungeteilten** Karte (38.299 B) und sind jetzt wie P9-6 eingefrorene Momentaufnahmen. **Datierte Drift:** die Matrix selbst ist unverändert.
-**E6.** `frontmatter.py`: zwei Kommentarzeilen, kein Code (`git diff --stat -- phase1_storage/storage` zeigt genau diese Datei); gleicher Nachsatz in `phase1_storage/CLAUDE.md` (B20). Wurzel-`CLAUDE.md`: Satz „L0 = zwei Dateien" (38.190 B).
-**Haushalt-Befunde (Nr. 8).** a) `.claude/RESUME.md` fehlt, Ausnahme `doc_health.py:22` bleibt: No-Op · b) Alt-Benennung „Space-Server" = Gattungsname, `EXPECTED_VERSION=v3.0.1` gehört zu B17: No-Op · c) keine verwaisten Dateien; die fünf alten Branches sind seit 2026-11-14 gelöscht (lokal und `origin`): nichts mehr zu tun. Memory (`project_phase_status.md`, `MEMORY.md`) nachgezogen.
-**Messung.** `pytest` 1972 grün, 0 rot (7:07 min, bereinigte Umgebung; der erste Lauf fand einen Wächter-Fehler an der Karten-Selbstzeile, behoben) · `doc_health` 0 · `ui_budget` 6/6 OK.
-**P11-33.** Sonnet 5.5, Effort high, Wanduhr 15:49–16:12 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
-**Nächster Schritt.** **B0.2** (Baseline messen), Startauftrag oben.
+**Ergebnis.** P11-2 ✅. Baseline am Stand `5e6a863` (vor dem Commit), Tabelle im Head unter "Baseline B0.2". Keine Zahl weicht von §8 ab, kein Befund.
+**Messung.** `pytest` 1972 grün, 0 rot (460,3 s, bereinigte Umgebung) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB) · Darstellungs-Probe Chromium 151 und Firefox 153 je 26 rot von 62, 0 Abweichungen. Beleg-Neulauf änderte nur Zeitwerte, zurückgesetzt. Probe lief gleichzeitig zur Suite; beide grün.
+**Geändert.** Nur Doku: Head (Modulstatus, Abnahme 2 ✅ von 34, Baseline-Tabelle), `anker.json` B0.2 erledigt, Größenangabe in `docs/INDEX.md`. Kein Code.
+**P11-33.** Sonnet 5.5, Effort medium, Wanduhr 16:10–16:20 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** **B0.3** (Probe-Instanz: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle für den Nikinger), Startauftrag oben.

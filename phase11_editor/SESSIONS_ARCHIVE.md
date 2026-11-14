@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-14 (angelegt und ersten Block rotiert — P11 B0.1: Voraussetzung der Rotation `scripts/rotate_session_block.sh phase11_editor`; der Planungsblock vom 2026-11-14 ist der erste Eintrag)
+updated: 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,16 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (B0.1 fertig: Karte in zwei Dateien geteilt, Wächter mit Gegenproben, E6 nachgezogen)
+
+**Ergebnis.** P11-1 ✅. `docs/INDEX.md` 37.956 → **10.149 B** (Grenze 32.960), neu `docs/INDEX_ABGESCHLOSSEN.md` (**32.577 B**, 📦-Kopf): elf Abschnitte verbatim per `move_sections.py` (Phase 10, 10.5, 8.6, 8.5, 9, 8, 7, 6, 6.5, Completed phases, Concept docs), Überschrift und Zeiger bleiben; `## `-Zeilen 15 (Karte 1: vier echte + elf Zeiger) und 11 (Karte 2). `doc_health._read_index_lines` liest beide Karten (zweite optional), `check_index_lines` nennt beide Dateien. Neu `phase11_editor/tests/test_index_karten.py` (Reserve, genau eine Zeile in einer Karte, `doc_health` liest beide; Gegenproben: in beiden, in keiner, je in einer, zweite Karte fehlt). `phase11_editor/SESSIONS_ARCHIVE.md` angelegt, Planungsblock rotiert (Skript).
+**Wächter angepasst (mit Absicht, Plan: vorher auflisten).** `test_index_shortening` (Karte wird für den Rundeweg wieder zusammengesetzt) · `test_register_archive` (Zeile des Registers) · `test_doc_rotations` · `test_index_archive` (Zeiger-Tests lesen beide Karten) · `test_acceptance_numbers`: P9-3/V145 nennen die Größe der **ungeteilten** Karte (38.299 B) und sind jetzt wie P9-6 eingefrorene Momentaufnahmen. **Datierte Drift:** die Matrix selbst ist unverändert.
+**E6.** `frontmatter.py`: zwei Kommentarzeilen, kein Code (`git diff --stat -- phase1_storage/storage` zeigt genau diese Datei); gleicher Nachsatz in `phase1_storage/CLAUDE.md` (B20). Wurzel-`CLAUDE.md`: Satz „L0 = zwei Dateien" (38.190 B).
+**Haushalt-Befunde (Nr. 8).** a) `.claude/RESUME.md` fehlt, Ausnahme `doc_health.py:22` bleibt: No-Op · b) Alt-Benennung „Space-Server" = Gattungsname, `EXPECTED_VERSION=v3.0.1` gehört zu B17: No-Op · c) keine verwaisten Dateien; die fünf alten Branches sind seit 2026-11-14 gelöscht (lokal und `origin`): nichts mehr zu tun. Memory (`project_phase_status.md`, `MEMORY.md`) nachgezogen.
+**Messung.** `pytest` 1972 grün, 0 rot (7:07 min, bereinigte Umgebung; der erste Lauf fand einen Wächter-Fehler an der Karten-Selbstzeile, behoben) · `doc_health` 0 · `ui_budget` 6/6 OK.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 15:49–16:12 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** **B0.2** (Baseline messen), Startauftrag oben.
 
 ## Session stopped — 2026-11-14 (Planung P11 fertig: Plan in zwei Dateien, 111 Anker geprüft, nichts am Produkt gebaut)
 
