@@ -33,3 +33,6 @@ phase3_edge/local.env
 
 # debian packages lying around in the repo root (e.g. sunshine game-stream host installer)
 *.deb
+
+# Sicherungskopien von scripts/rotate_session_block.sh (u. a.) — „nach Sichtprüfung löschen", nie einchecken (2026-11-14, P11 B0.2)
+*.bak
