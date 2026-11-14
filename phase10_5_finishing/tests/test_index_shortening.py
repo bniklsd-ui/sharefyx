@@ -41,6 +41,24 @@ MIN_ROOM_BYTES = 2500
 FIGURE_RE = re.compile(r"\*\*\d[\d.]* B — unter dem 40-KiB-Softcap\*\*")
 
 
+def _karte() -> str:
+    """Die Karte als **ein** Text, wie vor P11 B0.1 (2026-11-14). Seit dort steht sie in zwei
+    Dateien: die Abschnitte der abgeschlossenen Phasen liegen verbatim in
+    `docs/INDEX_ABGESCHLOSSEN.md`, in `docs/INDEX.md` bleiben Überschrift und Zeiger. Das einmalige
+    Kürzungsskript von 2026-10-22 kennt nur **eine** Datei; der Rundeweg läuft deshalb über die
+    wieder zusammengesetzte Karte (Umkehrung von `scripts/move_sections.py`)."""
+    text = INDEX.read_text(encoding="utf-8")
+    archiv = INDEX.with_name("INDEX_ABGESCHLOSSEN.md").read_text(encoding="utf-8")
+    zeiger = ("> **Verbatim verschoben** nach `INDEX_ABGESCHLOSSEN.md` (`scripts/move_sections.py`) "
+              "— dort unter derselben Überschrift.")
+    for abschnitt in re.split(r"(?m)^(?=## )", archiv)[1:]:
+        ueberschrift = abschnitt.split("\n", 1)[0]
+        stumpf = f"{ueberschrift}\n{zeiger}\n\n"
+        assert text.count(stumpf) == 1, f"kein Zeiger für {ueberschrift!r} in docs/INDEX.md"
+        text = text.replace(stumpf, abschnitt)
+    return text
+
+
 def _load():
     spec = importlib.util.spec_from_file_location("shorten_index_headings", SCRIPT)
     module = importlib.util.module_from_spec(spec)
@@ -52,7 +70,7 @@ def _resolved(module, text: str) -> str:
     """Die Abbildung des Skripts enthält den Platzhalter für die selbstbezügliche Bytezahl der
     Karte — im Artefakt steht die aufgelöste Zahl."""
     figure = re.search(r"\*\*(\d[\d.]* B) — unter dem 40-KiB-Softcap\*\*",
-                       INDEX.read_text(encoding="utf-8"))
+                       _karte())
     assert figure, "die Kartenzeile der Karte nennt keine Bytezahl"
     return text.replace(module.SIZE_TOKEN, figure.group(1))
 
@@ -65,7 +83,7 @@ def _normalize(text: str) -> str:
 def test_the_moved_lines_are_in_the_archive_and_gone_from_the_index():
     """Der Kern des Schritts: was aus der Karte wanderte, steht byte-identisch im Archiv."""
     module = _load()
-    index = INDEX.read_text(encoding="utf-8")
+    index = _karte()
     archive = ARCHIVE.read_text(encoding="utf-8")
     for old in list(module.HEADINGS) + list(module.ENTRIES):
         assert old not in index, f"eine gekürzte Zeile steht noch in der Karte: {old[:70]!r}"
@@ -76,7 +94,7 @@ def test_the_card_can_be_reassembled_byte_for_byte(tmp_path):
     """Gegenprobe (b) des Skripts, unabhängig nachgerechnet: mit den alten Zeilen zurückergibt
     die Karte das Original — und das Skript erzeugt daraus wieder genau die heutige Karte."""
     module = _load()
-    index = INDEX.read_text(encoding="utf-8")
+    index = _karte()
     original = index
     for old, new in list(module.HEADINGS.items()) + list(module.ENTRIES.items()):
         new = _resolved(module, new)
@@ -101,7 +119,7 @@ def test_the_script_aborts_without_touching_anything_when_the_mapping_does_not_a
     module = _load()
     sandbox = tmp_path / "noop"
     (sandbox / "docs").mkdir(parents=True)
-    (sandbox / "docs" / "INDEX.md").write_text(INDEX.read_text(encoding="utf-8"), encoding="utf-8")
+    (sandbox / "docs" / "INDEX.md").write_text(_karte(), encoding="utf-8")
     (sandbox / "docs" / "INDEX_KURZUNG_ARCHIVE.md").write_text(
         ARCHIVE.read_text(encoding="utf-8"), encoding="utf-8")
     before_index = (sandbox / "docs" / "INDEX.md").read_text(encoding="utf-8")
@@ -119,7 +137,7 @@ def test_the_script_does_not_create_the_archive(tmp_path):
     hat es am 2026-10-03 so vorgegeben (exit 3), und dieses Skript folgt."""
     sandbox = tmp_path / "noarchive"
     (sandbox / "docs").mkdir(parents=True)
-    (sandbox / "docs" / "INDEX.md").write_text(INDEX.read_text(encoding="utf-8"), encoding="utf-8")
+    (sandbox / "docs" / "INDEX.md").write_text(_karte(), encoding="utf-8")
     result = subprocess.run([sys.executable, str(SCRIPT), str(sandbox)], capture_output=True, text=True)
     assert result.returncode == 3, result.stdout
     assert not (sandbox / "docs" / "INDEX_KURZUNG_ARCHIVE.md").exists()

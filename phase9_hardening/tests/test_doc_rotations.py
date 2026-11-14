@@ -121,6 +121,8 @@ def test_both_archives_stand_exactly_once():
 
 
 def test_both_archives_have_an_index_line():
-    index = INDEX.read_text(encoding="utf-8")
+    # Seit P11 B0.1 (2026-11-14) steht die Karte in zwei Dateien: P1 und P5 liegen in der zweiten.
+    index = (INDEX.read_text(encoding="utf-8") + "\n"
+             + INDEX.with_name("INDEX_ABGESCHLOSSEN.md").read_text(encoding="utf-8"))
     for rel in ("phase1_storage/CONTRACTS_ARCHIVE.md", "phase5_ui/ABNAHME_MATRIX_ARCHIVE.md"):
         assert f"](../{rel})" in index, f"{rel} fehlt in docs/INDEX.md (neue .md ⇒ INDEX-Zeile im selben Commit)"

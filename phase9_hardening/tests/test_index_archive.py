@@ -36,6 +36,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "archive_index_entries.sh"
 INDEX = REPO_ROOT / "docs" / "INDEX.md"
 ARCHIVE = REPO_ROOT / "docs" / "INDEX_ENTRIES_ARCHIVE.md"
+INDEX_ZWEI = REPO_ROOT / "docs" / "INDEX_ABGESCHLOSSEN.md"  # seit P11 B0.1 (2026-11-14) die zweite Karte
+
+
+def _karte() -> str:
+    """Beide Karten als ein Text — die Zeiger stehen in beiden."""
+    return INDEX.read_text(encoding="utf-8") + "\n" + INDEX_ZWEI.read_text(encoding="utf-8")
 SOFTCAP_BYTES = 40 * 1024
 
 POINTER = "**Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**"
@@ -72,7 +78,7 @@ def test_the_index_is_under_the_rebaselined_criterion():
 def test_no_entry_line_carries_a_dated_addendum_any_more():
     """Gegenprobe (3). Der INDEX ist eine Stand-Karte: eine Zeile, die wieder mit `[2026-…`
     anfängt, ist eine Zeile, die wieder wächst."""
-    offenders = [l[:80] for l in INDEX.read_text(encoding="utf-8").splitlines()
+    offenders = [l[:80] for l in _karte().splitlines()
                  if l.startswith("- [") and ADDENDA_RE.search(l)]
     assert not offenders, f"{len(offenders)} Kartenzeile(n) mit datiertem Nachtrag: {offenders}"
 
@@ -80,7 +86,7 @@ def test_no_entry_line_carries_a_dated_addendum_any_more():
 def test_every_pointer_has_a_section_and_every_section_a_pointer():
     """Der einzige Weg, wie Chronik verloren geht, ist ein Zeiger ohne Abschnitt — und ein
     Abschnitt ohne Zeiger ist eine Tatsache, die niemand mehr findet."""
-    index_text = INDEX.read_text(encoding="utf-8")
+    index_text = _karte()
     pointers = index_text.count(POINTER)
     sections = SECTION_RE.findall(ARCHIVE.read_text(encoding="utf-8"))
     assert pointers == len(sections), (
@@ -117,7 +123,7 @@ def test_every_pointer_names_an_entry_that_exists():
     (`- [docs/INDEX.md](./INDEX.md)` → `docs/INDEX.md`). Geprüft wird deshalb gegen den Linktext
     und nicht gegen den Pfad: bei der Karte selbst zeigt der Link auf `./INDEX.md`, die
     Beschriftung aber auf `docs/INDEX.md`."""
-    entries = _logical_entries(INDEX.read_text(encoding="utf-8"))
+    entries = _logical_entries(_karte())
     for label in SECTION_RE.findall(ARCHIVE.read_text(encoding="utf-8")):
         assert any(f"[{label}]" in e for e in entries), (
             f"Archivabschnitt `{label}` hat keine Kartenzeile in docs/INDEX.md"

@@ -299,7 +299,7 @@ def test_only_the_matrix_carries_the_balance_not_the_head_and_not_the_index():
     modulstatus = HEAD.read_text(encoding="utf-8").split("## Modulstatus", 1)[1].split("\n## ", 1)[0]
     found = BALANCE_TRIPLE_RE.search(modulstatus)
     assert found is None, f"der Modulstatus zitiert eine Abnahmebilanz — {found.group(0)!r}"
-    index_line = doc_health._index_line_for(INDEX.read_text(encoding="utf-8"), "phase9_hardening/ABNAHME_MATRIX.md")
+    index_line = doc_health._index_line_for(doc_health._read_index_lines(INDEX), "phase9_hardening/ABNAHME_MATRIX.md")
     assert index_line is not None, "docs/INDEX.md hat keine Zeile für die Abnahmematrix"
     found = BALANCE_TRIPLE_RE.search(index_line)
     assert found is None, f"die INDEX-Zeile der Matrix zitiert eine Abnahmebilanz — {found.group(0)!r}"
@@ -336,11 +336,15 @@ def test_the_live_byte_figures_in_the_matrix_are_the_real_sizes():
     # **P9-6 ist seit 2026-10-22 aus dieser Schleife** (P10.5 Block 0, Schritt 0.4; D-17, DO-2):
     # die Zeile ist **geschlossen** und koppelt eine Momentaufnahme an eine **lebende** Groesse —
     # siehe `test_the_closed_p9_6_row_keeps_its_frozen_figure`.
-    for prefix, path in (("| **P9-3**", INDEX), ("| V145 |", INDEX)):
-        size = path.stat().st_size
-        assert _has_figure_near(_row(prefix), size, SIZE_TOLERANCE_BYTES), (
-            f"die Zeile {prefix!r} nennt keine Bytezahl im ±{SIZE_TOLERANCE_BYTES}-B-Band zur heutigen "
-            f"Größe von {path.name} ({_de(size)} B)"
+    # **P9-3 und V145 sind seit 2026-11-14 ebenfalls aus dieser Schleife** (P11 B0.1, die Karte ist
+    # in zwei Dateien geteilt): `docs/INDEX.md` hat 9 statt 38 KB, die Zeilen nennen aber die Größe
+    # der **ungeteilten** Karte beim Gate (38.299 B, 2026-10-03). Wie P9-6 (siehe
+    # `test_the_closed_p9_6_row_keeps_its_frozen_figure`) sind sie geschlossene Abnahmen mit einer
+    # **Momentaufnahme** -- sie bleibt eingefroren. Das Kriterium selbst (Karte unter dem Softcap)
+    # prüft unten weiter `INDEX.stat()` und für die zweite Karte `phase11_editor/tests/test_index_karten.py`.
+    for prefix in ("| **P9-3**", "| V145 |"):
+        assert "38.299 B" in _row(prefix), (
+            f"die eingefrorene Momentaufnahme (38.299 B, 2026-10-03) fehlt in der Zeile {prefix!r}"
         )
     # Der historische Vergleichswert darf stehen, aber nicht als heutiger.
     assert "38.822 B" in _row("| **P9-3**"), "der Vergleichswert vom Phasenstart (06ab4f6) ist weg — Kontext prüfen"

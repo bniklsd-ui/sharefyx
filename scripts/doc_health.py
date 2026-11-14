@@ -1,6 +1,6 @@
 """Doc-health scan: index_lines, header_cards, updown_links, oversize.
 
-Reads the repo's .md files and docs/INDEX.md, prints a JSON report to stdout, logs to
+Reads the repo's .md files and docs/INDEX.md (plus docs/INDEX_ABGESCHLOSSEN.md, if present), prints a JSON report to stdout, logs to
 stderr (Hard Rule 7). No LLM calls, no interpretation of content — pure filesystem/regex
 checks, same spirit as the rest of the server tooling.
 """
@@ -58,8 +58,19 @@ def _iter_markdown(repo_root: Path):
         yield rel, path
 
 
+#: Zweite Karte (P11 B0.1, 2026-11-14): die Zeilen der abgeschlossenen Phasen. Optional --
+#: fehlt sie, gilt nur die erste (die Tests bauen Wegwerf-Repos mit einer Karte).
+INDEX_ZWEITE_KARTE = "INDEX_ABGESCHLOSSEN.md"
+
+
 def _read_index_lines(index_path: Path) -> str:
-    return index_path.read_text(encoding="utf-8")
+    """Der Text **beider** Karten (`docs/INDEX.md`, dazu `docs/INDEX_ABGESCHLOSSEN.md`, wenn sie
+    existiert). Die zweite Datei ist optional; zwischen den Texten steht eine Leerzeile."""
+    text = index_path.read_text(encoding="utf-8")
+    zweite = index_path.with_name(INDEX_ZWEITE_KARTE)
+    if zweite.is_file():
+        text += "\n" + zweite.read_text(encoding="utf-8")
+    return text
 
 
 def check_index_lines(repo_root: Path, index_text: str) -> list[str]:
@@ -73,7 +84,7 @@ def check_index_lines(repo_root: Path, index_text: str) -> list[str]:
         # Path-keyed, not bare-filename: "CLAUDE.md" alone appears in a dozen INDEX bullets,
         # so a bare-name check would pass a brand-new phaseN/CLAUDE.md for free forever.
         if _index_line_for(index_text, rel_str) is None:
-            findings.append(f"{rel_str}: keine Zeile in docs/INDEX.md")
+            findings.append(f"{rel_str}: keine Zeile in docs/INDEX.md (oder docs/INDEX_ABGESCHLOSSEN.md)")
     return findings
 
 

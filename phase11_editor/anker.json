@@ -1,6 +1,6 @@
 {
  "B0.1": {
-  "status": "offen",
+  "status": "erledigt",
   "anker": [
    {
     "datei": "scripts/doc_health.py",

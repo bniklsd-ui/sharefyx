@@ -18,6 +18,8 @@ logger = logging.getLogger(__name__)
 # P10.5 Block 15.2 (Ultra-Review B20): die drei Begrenzer duerfen auch `\r\n` tragen — eine
 # unter Windows gespeicherte Datei ist sonst "kein Frontmatter" und war (mit B3) ein Startblocker.
 # Geschrieben wird weiter nur `\n` (`serialize()`); der Body behaelt seine Zeilenenden byteweise.
+# Das gilt fuer `parse()`, nicht fuer den Store: `read_text()` uebersetzt CR/CRLF in `\n`, der API-Body hat nie CR,
+# und jeder Write schreibt LF (Editor-Plan F8). 2026-11-14, P11 B0.1 (E6): nur dokumentiert, kein Code geaendert.
 _FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?\r?\n)---\r?\n(.*)\Z", re.DOTALL)
 
 

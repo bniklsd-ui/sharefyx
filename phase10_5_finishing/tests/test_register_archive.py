@@ -138,8 +138,10 @@ def test_the_register_and_the_index_keep_their_reserve():
 
 
 def test_the_index_names_the_register_and_the_archive():
-    """Die Karte muss beide Dateien nennen — sonst findet sie niemand."""
-    index = INDEX.read_text(encoding="utf-8")
+    """Die Karte muss beide Dateien nennen — sonst findet sie niemand. Seit P11 B0.1 (2026-11-14)
+    steht die Karte in zwei Dateien; die Zeilen der Phase 10 liegen in `INDEX_ABGESCHLOSSEN.md`."""
+    index = (INDEX.read_text(encoding="utf-8") + "\n"
+             + INDEX.with_name("INDEX_ABGESCHLOSSEN.md").read_text(encoding="utf-8"))
     for pfad in ("phase10_inventory/BAUSTELLENREGISTER.md", "phase10_inventory/REGISTER_ARCHIVE.md"):
         assert pfad in index, f"docs/INDEX.md nennt {pfad} nicht"
         zeile = [z for z in index.split("\n") if z.startswith("- [") and pfad in z]
