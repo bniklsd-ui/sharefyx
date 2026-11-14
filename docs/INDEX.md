@@ -43,8 +43,8 @@ updated: 2026-11-14 (P11 B0.3: Größenangaben Head und Session-Archiv nachgezog
 
 ## Phase 11 — 🔄 geplant 2026-11-13 (Editor in Writer-Optik; B0.1 erledigt, nächster Schritt B0.2)
 
-- [phase11_editor/CLAUDE.md](../phase11_editor/CLAUDE.md) — 🔄 21.561 B · Head: Modulstatus, Abnahme P11-1–34, Startaufträge
-- [phase11_editor/SESSIONS_ARCHIVE.md](../phase11_editor/SESSIONS_ARCHIVE.md) — 📦 7.935 B · ältere Session-Blöcke des Phase-11-Heads, verbatim, newest-first
+- [phase11_editor/CLAUDE.md](../phase11_editor/CLAUDE.md) — 🔄 22.068 B · Head: Modulstatus, Abnahme P11-1–34, Startaufträge
+- [phase11_editor/SESSIONS_ARCHIVE.md](../phase11_editor/SESSIONS_ARCHIVE.md) — 📦 10.437 B · ältere Session-Blöcke des Phase-11-Heads, verbatim, newest-first
 - [docs/concepts/phase11_editor_plan.md](./concepts/phase11_editor_plan.md) — 📕 ~37KB · Plan P11, Rahmen: Locks P11-A–W, Abnahme, [VERIFY] ab V220
 - [docs/concepts/phase11_editor_plan_block1.md](./concepts/phase11_editor_plan_block1.md) — 📕 ~72KB · Plan P11, Block 0 + 1: Schritte, Anker, Startaufträge
 - [docs/concepts/eurofleet_stand_2026-11-08.md](./concepts/eurofleet_stand_2026-11-08.md) — 📗 ~8KB · Notiz von eurofleet: Ausführer, Kontingent, Harness

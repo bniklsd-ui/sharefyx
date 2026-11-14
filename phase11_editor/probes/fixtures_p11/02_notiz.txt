@@ -1,0 +1,62 @@
+# Projektnotiz Wochenplanung
+
+Diese Notiz fasst den aktuellen Stand der Wochenplanung zusammen.
+Sie enthaelt **wichtige Entscheidungen**, *offene Fragen* und `kleine Befehle` im Text.
+
+## Ziele der Woche
+
+Das Team moechte drei konkrete Ergebnisse liefern und dabei den Aufwand klein halten.
+Weitere Details stehen in der [Projektnotiz Archiv](#item/itm_0123abcd) oder unter https://example.org/pfad nach.
+Jede Aufgabe bekommt einen klaren Besitzer sowie einen festen Termin.
+
+### Teilaufgaben im Ueberblick
+
+- Erster Punkt dieser Liste mit einigen Worten
+- Zweiter Punkt mit weiterem Text dahinter
+  - Untergeordneter Punkt auf Ebene zwei
+  - Noch ein untergeordneter Punkt hier
+    - Tiefster Punkt auf Ebene drei
+- Dritter Punkt zum Abschluss dieser Liste
+
+1. Erster Schritt der Reihenfolge
+2. Zweiter Schritt der Reihenfolge
+3. Dritter Schritt der Reihenfolge
+
+### Aufgaben
+
+- [ ] Angebot pruefen und freigeben lassen
+- [x] Termin mit dem Kunden abstimmen
+- [ ] Protokoll der letzten Sitzung versenden
+
+> Zitat: Gute Planung spart spaeter viel Zeit.
+> Eine zweite Zeile desselben Zitats folgt hier.
+
+## Kennzahlen
+
+| Verantwortlichkeitsbereich | Kundenzufriedenheitsbewertung | Zielvorgabe | Istwert | Zustaendigkeitsgruppe | Terminplanungsfenster | Abweichungsbegruendung |
+|---|---|---:|---:|---|---|---|
+| Vertriebsorganisation | Anfragenhaeufigkeitsentwicklung im Durchschnitt | 25 | 18 | Arbeitsgruppe Nord | Wochenendabschlusstermin | Deutlich unter dem Ziel geblieben |
+| Entwicklungsabteilung | Aufgabenabschlussgeschwindigkeit pro Sprint | 40 | 43 | Arbeitsgruppe Sued | Montagsbesprechungstermin | Ziel knapp uebertroffen |
+| Betriebsueberwachung | Dienstverfuegbarkeitsdurchschnittswert | 99 | 98 | Arbeitsgruppe Mitte | Monatsanfangsabrechnung | Zwei kurze Stoerungen im Zeitraum |
+
+Ein Beispiel fuer Code in einem Zaun steht direkt darunter:
+
+```python
+def berechne_summe(werte):
+    return sum(werte)
+```
+
+Das Wort ~~veraltet~~ wurde gestrichen und durch neuen Text ersetzt.
+
+---
+
+Zum Schluss folgt ein Absatz mit normalem Fliesstext ohne jede Auszeichnung.
+Danach endet die Notiz mit einem letzten kurzen Satz.
+Eine weitere Zeile sorgt dafuer, dass genug Ziele vorhanden sind.
+Noch eine Zeile mit gewoehnlichen Worten steht am Ende.
+Weitere Hinweise folgen in den naechsten Besprechungen des Teams.
+Offene Punkte werden gesammelt und anschliessend gemeinsam abgearbeitet.
+Jeder Beitrag zaehlt, deshalb bitte alle Ergebnisse sorgfaeltig festhalten.
+Die naechste Aktualisierung erscheint rechtzeitig vor dem Wochenende.
+Fragen koennen jederzeit direkt im Team gestellt werden.
+Ein letzter Absatz beendet diese Notiz endgueltig und sauber.

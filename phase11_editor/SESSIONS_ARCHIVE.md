@@ -18,6 +18,18 @@ sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
 
+## Session stopped — 2026-11-14 (B0.3 gebaut: Probe-Instanz vorbereitet, Ausführung beim Nikinger)
+
+**Ergebnis.** Code ✅, P11-3 ⬜ bis der Nikinger die Befehle unter "Offen beim Nikinger" ausgeführt hat. Schrittbasis `bc5c613`.
+**Gebaut.** `phase11_editor/scripts/probe_instanz_kopie.sh` (rsync `--delete --delete-excluded`, Index nie kopiert, JSON-Zeile; drei Abbrüche: gleiche Pfade auch über Symlink und Schrägstrich, Ziel ohne `-staging`, Quelle fehlt) · `install_units.sh`: Platzhalter `__STAGING_REPO_ROOT__`/`__STAGING_VENV__` (Vorgabe `REPO_ROOT`/`VENV`), Unit-Filter `install_units.sh [<unit> …]` (ohne Filter wie bisher; mit Filter weder `enable` noch `start`; unbekannter Name bricht vor dem Schreiben ab), Nähte `SHAREFYX_SYSTEMD_DEST` und `SHAREFYX_SYSTEMCTL` · `sharefyx-staging.service` nutzt die zwei Platzhalter in `Documentation=`, `WorkingDirectory=`, `ExecStart=`.
+**Tests.** `phase11_editor/tests/test_probe_instanz_kopie.py` (8) · `phase3_edge/tests/test_units.py` +5 hermetische Tests (Filter, Vorgaben, ohne Filter alle Units und `enable --now`, unbekannte Unit). Hermetisch geprüft gegen die echte `local.env` (Kopie, tmp-Ziel, Stub): die Staging-Unit rendert byte-gleich mit der installierten, alle Units außer `sharefyx-tail-proxy.service` (bekannte Kommentarzeile) ebenfalls.
+**Rot gesehen.** Je Abbruch ohne seine Prüfung: genau seine Tests rot (gleiche Pfade 2, Suffix 1, Quelle 1) · ohne `--delete-excluded`: Index-Test rot · Filter-Zweig tot: Filter- und Unbekannt-Test rot · Filter ohne Zweig für `enable`: Filter-Test rot. Nicht gelaufen (Sache des Nikingers): `health_gate --port=8766` vor dem Start der Unit.
+**Nichts ausgeführt** mit `sudo`, `systemctl`, echtem `DATA_ROOT` oder `/etc/systemd/system`; `phase3_edge/local.env` unverändert.
+**Messung.** `pytest` 1983 grün, 0 rot (448,6 s, bereinigte Umgebung; `--collect-only` am Stand `bc5c613`: 1971, hier 1983 = 13 neue − 1 Anker-Fall des erledigten Schritts) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB). Darstellungs-Probe nicht gelaufen: kein Produktcode geändert.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 16:20–16:33 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Auffälligkeit.** Der Block "Current state" in der Wurzel-`CLAUDE.md` nennt noch "nächster Schritt B0.1"; außerhalb der erlaubten Pfade, nicht angefasst.
+**Nächster Schritt.** Der Nikinger führt die Befehle aus (P11-3), kein Blocker für **B1.0** (Probe-Fundament, Claude Code).
+
 ## Session stopped — 2026-11-14 (B0.2 fertig: Baseline gemessen, keine Abweichung vom Rahmen §8)
 
 **Ergebnis.** P11-2 ✅. Baseline am Stand `5e6a863` (vor dem Commit), Tabelle im Head unter "Baseline B0.2". Keine Zahl weicht von §8 ab, kein Befund.

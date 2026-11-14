@@ -1,0 +1,19 @@
+Eine Tabelle mit allen Randfaellen in den Zellen:
+
+| Name | Notiz | Verweis |
+|---|---|---|
+| alpha | beta | gamma |
+| delta | **fett** und `code` | [Notiz](#item/itm_0123abcd) |
+| eins | a \| b | https://example.org |
+| zwei | Zeile<br>Umbruch | `a \| b` |
+|  | leere Zelle | ende |
+
+Danach eine Tabelle ohne Aussen-Pipes und mit ungleich langen Zeilen:
+
+Spalte A | Spalte B
+--- | ---
+eins | zwei
+nur eine
+drei | vier | fuenf zu viel
+
+Schluss.

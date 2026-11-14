@@ -1,0 +1,25 @@
+{
+ "hinweis": "SHA-256 je Fixture-Datei; Quelle der Wahrheit: p11_writer_spec.py :: NEUE_FIXTURES. Neu erzeugen nur nach gewollter Aenderung.",
+ "dateien": {
+  "01_tabelle_unter_text.txt": {
+   "name": "01_tabelle_unter_text",
+   "bytes": 121,
+   "sha256": "ed6442c198d29a96648b1e3564bdc9c1031fbe47718ad47f751571c76c282517"
+  },
+  "02_notiz.txt": {
+   "name": "02_notiz",
+   "bytes": 2655,
+   "sha256": "819e61dcc4105752e3c6fa2061be243a0d7e2aa28517bef564a012eae8a46040"
+  },
+  "03_raster.txt": {
+   "name": "03_raster",
+   "bytes": 445,
+   "sha256": "0848404ff9be9f9df4da2ee1ef0debc91772a61c658bf7ab7813d3752cdb957d"
+  },
+  "04_grenzen.txt": {
+   "name": "04_grenzen",
+   "bytes": 332,
+   "sha256": "ea397b8a78ba8224069f372ed7d1ddd46188a08839848a80225bcb024bb7da2e"
+  }
+ }
+}

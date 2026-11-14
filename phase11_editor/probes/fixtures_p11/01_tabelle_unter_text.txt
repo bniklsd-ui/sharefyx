@@ -1,0 +1,7 @@
+Diese Zeile steht direkt ueber der Tabelle:
+| Name | Wert |
+|---|---|
+| alpha | 1 |
+| beta | 2 |
+
+Text nach der Tabelle.

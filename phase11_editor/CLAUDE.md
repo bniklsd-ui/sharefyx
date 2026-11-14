@@ -16,7 +16,7 @@ updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter
 
 > **Auftrag:** der Editor sieht aus wie ein Word- oder Writer-Dokument, die Datei bleibt Markdown. Tabellen bearbeitet man
 > wie in Excel. Danach folgt die Oberfläche festen Regeln. Block 1 wird als **`v4.1.0`** ausgeliefert; Zwischenstände gehen
-> nur auf die Probe-Instanz. **Stand: B0.3 gebaut (Code ✅, Ausführung beim Nikinger); am Produkt ist nichts gebaut.**
+> nur auf die Probe-Instanz. **Stand: B1.0 gebaut (Writer-Probe, Basislinie gemessen); B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
 
 ## Modulstatus
 
@@ -25,7 +25,7 @@ updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter
 | B0.1 | Haushalt: INDEX teilen, Doku-Code-Durchgang | Claude Code | ✅ 2026-11-14 |
 | B0.2 | Baseline der Aufzeichnung | Claude Code | ✅ 2026-11-14 |
 | B0.3 | Probe-Instanz (zweiter Dienst auf dieser VM) | Claude Code + Nikinger | Code ✅ 2026-11-14, Ausführung beim Nikinger (Befehle unten) |
-| B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ⬜ |
+| B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ✅ 2026-11-14 |
 | B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ⬜ |
 | B1.2 | Typografie und Flächen 🖼 | Claude Code | ⬜ |
 | B1.3 | Renderer-Fassade und Sicherheit (marked 18.1.3) | Ausführer | ⬜ |
@@ -180,14 +180,13 @@ Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Z
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-14 (B0.3 gebaut: Probe-Instanz vorbereitet, Ausführung beim Nikinger)
+## Session stopped — 2026-11-14 (B1.0 gebaut: Korpus, Spec und Writer-Probe, Basislinie steht)
 
-**Ergebnis.** Code ✅, P11-3 ⬜ bis der Nikinger die Befehle unter "Offen beim Nikinger" ausgeführt hat. Schrittbasis `bc5c613`.
-**Gebaut.** `phase11_editor/scripts/probe_instanz_kopie.sh` (rsync `--delete --delete-excluded`, Index nie kopiert, JSON-Zeile; drei Abbrüche: gleiche Pfade auch über Symlink und Schrägstrich, Ziel ohne `-staging`, Quelle fehlt) · `install_units.sh`: Platzhalter `__STAGING_REPO_ROOT__`/`__STAGING_VENV__` (Vorgabe `REPO_ROOT`/`VENV`), Unit-Filter `install_units.sh [<unit> …]` (ohne Filter wie bisher; mit Filter weder `enable` noch `start`; unbekannter Name bricht vor dem Schreiben ab), Nähte `SHAREFYX_SYSTEMD_DEST` und `SHAREFYX_SYSTEMCTL` · `sharefyx-staging.service` nutzt die zwei Platzhalter in `Documentation=`, `WorkingDirectory=`, `ExecStart=`.
-**Tests.** `phase11_editor/tests/test_probe_instanz_kopie.py` (8) · `phase3_edge/tests/test_units.py` +5 hermetische Tests (Filter, Vorgaben, ohne Filter alle Units und `enable --now`, unbekannte Unit). Hermetisch geprüft gegen die echte `local.env` (Kopie, tmp-Ziel, Stub): die Staging-Unit rendert byte-gleich mit der installierten, alle Units außer `sharefyx-tail-proxy.service` (bekannte Kommentarzeile) ebenfalls.
-**Rot gesehen.** Je Abbruch ohne seine Prüfung: genau seine Tests rot (gleiche Pfade 2, Suffix 1, Quelle 1) · ohne `--delete-excluded`: Index-Test rot · Filter-Zweig tot: Filter- und Unbekannt-Test rot · Filter ohne Zweig für `enable`: Filter-Test rot. Nicht gelaufen (Sache des Nikingers): `health_gate --port=8766` vor dem Start der Unit.
-**Nichts ausgeführt** mit `sudo`, `systemctl`, echtem `DATA_ROOT` oder `/etc/systemd/system`; `phase3_edge/local.env` unverändert.
-**Messung.** `pytest` 1983 grün, 0 rot (448,6 s, bereinigte Umgebung; `--collect-only` am Stand `bc5c613`: 1971, hier 1983 = 13 neue − 1 Anker-Fall des erledigten Schritts) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB). Darstellungs-Probe nicht gelaufen: kein Produktcode geändert.
-**P11-33.** Sonnet 5.5, Effort high, Wanduhr 16:20–16:33 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
-**Auffälligkeit.** Der Block "Current state" in der Wurzel-`CLAUDE.md` nennt noch "nächster Schritt B0.1"; außerhalb der erlaubten Pfade, nicht angefasst.
-**Nächster Schritt.** Der Nikinger führt die Befehle aus (P11-3), kein Blocker für **B1.0** (Probe-Fundament, Claude Code).
+**Ergebnis.** Die Writer-Probe läuft in Chromium 151 und Firefox 153, Basislinie = Spec (0 Abweichungen, je 45 rot von 54 Zellen), der Selbsttest `soll_falsch` kippt in beiden Browsern genau `kaestchen`. Kein Produktcode. Schrittbasis `4d1d8c3`.
+**Gebaut.** `phase11_editor/probes/`: `p11_writer_spec.py` (Zellen mit `geschaerft_in`/`abnahme`/`vorhandensein`, `SOLL`, `RASTER_VORGABE`, `SUCHE_VORGABE`, `GEGENLAEUFE`) · `fixtures_p11/` (`01_tabelle_unter_text`, `02_notiz`, `03_raster`, `04_grenzen`, `MANIFEST.json`) · `p11_writer_probe.py` (b14 als Modul, Weiche wortgleich, sieben Spaces mit je vier Ordnern, `27_gross` nur lesend aus `fixtures_ed41`) · Belege `p11_writer_probe.json`, `p11_writer_probe_gegenlauf_soll_falsch.json` · `tests/test_p11_probe.py` (60 Fälle zusammen mit dem Rest von `phase11_editor/tests`).
+**Messwerte heute.** Klickgenauigkeit 36/36 in beiden Browsern (Hit-Test und getipptes Zeichen; Firefox 153 kennt `caretRangeFromPoint`, beide Hit-Test-Wege stimmen 36/36 überein: V230 damit erledigt) · Tastenkosten Median 1,6 ms (Chromium), 2,0 ms (Firefox), `27_gross` Zeile 1000 · Doppel-/Dreifachklick, Ziehen, Grenzen, `undo20` grün.
+**Befunde (datierte Korrekturen).** (1) `ebenen`: der Plan erwartete rot wegen Einzug < 16 px; gemessen ist der Inhaltseinzug 16,0 px je Ebene in Chromium (15,6 px in Firefox) — am Grenzwert, browserabhängig. Die Zelle misst deshalb den **sichtbaren Marker** je Ebene (Punkt oder Listenzeichen); heute keiner sichtbar → rot. Der Inhaltseinzug steht als Information im Beleg. (2) Die Zellen `raster_*`, `bytes_zelle`, `raster_op_*`, `raster_ablage_*`, `suche_*` prüfen heute nur Vorhandensein und knappe Wirkung (Selektoren: `RASTER_VORGABE`, `SUCHE_VORGABE` in der Spec; Vorschläge der Probe, die jeweiligen Schritte B1.9–B1.12 ziehen sie nach). (3) `bytes_zelle` heißt auch eine grüne Zelle der Darstellungs-Probe (V3); hier ist es die V8-Zelle. (4) `flaechen` zählt heute fünf Töne (Eingabefelder, Knöpfe ausgenommen), der Plan nannte vier; rot in beiden Fällen. (5) `rail_fest`: die Rail selbst läuft über (415 px), der Baum nicht — Zustand wie in Plan F3.
+**Messgerät.** Nach jedem Ziel Cursor zurück, Scroll auf 0, Koordinaten neu gemessen; Seite nie gescrollt. Je Browser frische Saat, Stopp über die PID-Datei im `finally`.
+**Messung.** `pytest` 2003 grün, 0 rot (406,2 s, bereinigte Umgebung) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB); Probe je Browser 54 Zellen, 45 rot, 0 Abweichungen.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 16:35–18:25 (2026-11-14), Abbruch am 5-Stunden-Limit nach 16:55, Fortsetzung 18:11, Eingriffe 1 (Fortsetzung nach Limit), kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.1 (Oberfläche: `ladeansicht`, `rail_fest`, `listenkopf`) — die drei Zellen sind rot und messen schon; ihre drei Gegenläufe (`ohne_wechsel`, `rail_scrollt`, `kopf_glas`) gehören in B1.1.

@@ -1,0 +1,11 @@
+a **b** c
+einzelnes * Sternchen bleibt
+wort_mit_unterstrich bleibt ganz
+unpaariger ` Backtick hier
+[x]{.rot} und [Text]{.blau} Format
+::: {.zentriert}
+Zentrierter Text im Block
+:::
+***fett und kursiv*** daneben
+**[Link](https://example.org)** fett verlinkt
+Normaler Text mit **fettem Wort** mittendrin und *kursivem Wort* ebenfalls
