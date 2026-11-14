@@ -936,7 +936,10 @@ export function selectItem(id) {
   renderListSlot();
   // P10.5, Block 4 (2026-10-22, Z4): der Ladezustand ab 200 ms. Der Abruf holt das Item,
   // der Slot zeigt bis dahin den vorigen Stand — ohne Geruest sieht das aus wie ein Hanger.
-  return withLoading(detailEl, api("/items/" + encodeURIComponent(id))).then(function (item) {
+  // P11 B1.1 (F1): ist gerade ein Item offen, blendet das Geruest den alten Inhalt aus
+  // (`is-wechsel`); in der Karte bliebe sonst die Karte weg.
+  var wechsel = shellEl.dataset.view === "detail" ? "is-wechsel" : null;
+  return withLoading(detailEl, api("/items/" + encodeURIComponent(id)), { wechselKlasse: wechsel }).then(function (item) {
     return loadEditorFromItem(item);
   });
 }

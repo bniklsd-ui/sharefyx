@@ -24,10 +24,13 @@
 var offeneLadezustaende = new WeakMap();
 
 // Setzt die Klasse `is-loading` auf `el`, solange `promise` nach `delayMs` noch offen ist.
+// P11 B1.1 (F1): `wechselKlasse` (z. B. `is-wechsel`) wird zusammen mit `is-loading` gesetzt und
+// im selben Zweig entfernt; sie blendet den alten Inhalt aus, damit unter dem Gerüst kein
+// fremder Text steht.
 // Gibt das Promise **unverändert** zurück: der Aufrufer hängt seine eigenen `.then()` an
 // dasselbe Promise, und die Reihenfolge bleibt: der Abruf löst auf, die Klasse fällt, der
 // Inhalt wird gezeichnet — alles vor dem nächsten Bild.
-export function withLoading(el, promise, { delayMs = 200 } = {}) {
+export function withLoading(el, promise, { delayMs = 200, wechselKlasse = null } = {}) {
   if (!el || !promise || typeof promise.then !== "function") return promise;
   var finished = false;
   var timer = null;
@@ -45,6 +48,7 @@ export function withLoading(el, promise, { delayMs = 200 } = {}) {
     if (offen <= 0) {
       offeneLadezustaende.delete(el);
       el.classList.remove("is-loading");
+      if (wechselKlasse) el.classList.remove(wechselKlasse);
     }
   }
 
@@ -56,7 +60,10 @@ export function withLoading(el, promise, { delayMs = 200 } = {}) {
 
   timer = window.setTimeout(function () {
     timer = null;
-    if (!finished) el.classList.add("is-loading");
+    if (!finished) {
+      el.classList.add("is-loading");
+      if (wechselKlasse) el.classList.add(wechselKlasse);
+    }
   }, delayMs);
 
   return promise;

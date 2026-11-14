@@ -1,6 +1,6 @@
 {
  "plan": "docs/concepts/phase11_editor_plan_block1.md B1.0",
- "stand": "B1.0",
+ "stand": "B1.1",
  "referenz": "p11_writer_probe.json",
  "gegenlauf": null,
  "soll": {
@@ -319,27 +319,27 @@
     },
     "listenkopf": {
      "kopf": [
-      15,
-      18,
-      21
+      0,
+      0,
+      0
      ],
      "liste": [
       0,
       0,
       0
      ],
-     "backdrop": "blur(14px) saturate(1.5)",
-     "hg": "rgba(27, 32, 39, 0.55)"
+     "backdrop": "none",
+     "hg": "rgb(0, 0, 0)"
     },
     "rail": {
      "ueberlauf": {
-      "rail": 415,
-      "baum": 0
+      "rail": 0,
+      "baum": 416
      },
      "oben": {
-      "einstellungen": false,
-      "abmelden": false,
-      "alle_items": false
+      "einstellungen": true,
+      "abmelden": true,
+      "alle_items": true
      },
      "unten": {
       "einstellungen": true,
@@ -518,8 +518,8 @@
      "marken": 4
     },
     "tastenkosten": {
-     "median": 1.8000000044703484,
-     "p95": 3,
+     "median": 2,
+     "p95": 2.899999998509884,
      "n": 60,
      "text_wie_vorher": true
     },
@@ -532,8 +532,8 @@
      },
      "bei450": {
       "laedt": true,
-      "alter_titel": true,
-      "alter_text": true,
+      "alter_titel": false,
+      "alter_text": false,
       "editor_da": true
      },
      "nachher_titel": true
@@ -940,10 +940,10 @@
     "suche_alle_ein_undo": false,
     "suche_esc_laesst_editor_offen": false,
     "suche_treffer_aufgedeckt": false,
-    "ladeansicht": false,
-    "rail_fest": false,
+    "ladeansicht": true,
+    "rail_fest": true,
     "flaechen": false,
-    "listenkopf": false
+    "listenkopf": true
    },
    "rot": [
     "schrift",
@@ -987,10 +987,7 @@
     "suche_alle_ein_undo",
     "suche_esc_laesst_editor_offen",
     "suche_treffer_aufgedeckt",
-    "ladeansicht",
-    "rail_fest",
-    "flaechen",
-    "listenkopf"
+    "flaechen"
    ],
    "abweichungen": [],
    "klickgenauigkeit": "36/36"
@@ -1275,27 +1272,27 @@
     },
     "listenkopf": {
      "kopf": [
-      15,
-      18,
-      21
+      0,
+      0,
+      0
      ],
      "liste": [
       0,
       0,
       0
      ],
-     "backdrop": "blur(14px) saturate(1.5)",
-     "hg": "rgba(27, 32, 39, 0.55)"
+     "backdrop": "none",
+     "hg": "rgb(0, 0, 0)"
     },
     "rail": {
      "ueberlauf": {
-      "rail": 415,
-      "baum": 0
+      "rail": 0,
+      "baum": 415
      },
      "oben": {
-      "einstellungen": false,
-      "abmelden": false,
-      "alle_items": false
+      "einstellungen": true,
+      "abmelden": true,
+      "alle_items": true
      },
      "unten": {
       "einstellungen": true,
@@ -1475,7 +1472,7 @@
     },
     "tastenkosten": {
      "median": 2,
-     "p95": 3,
+     "p95": 4,
      "n": 60,
      "text_wie_vorher": true
     },
@@ -1488,8 +1485,8 @@
      },
      "bei450": {
       "laedt": true,
-      "alter_titel": true,
-      "alter_text": true,
+      "alter_titel": false,
+      "alter_text": false,
       "editor_da": true
      },
      "nachher_titel": true
@@ -1896,10 +1893,10 @@
     "suche_alle_ein_undo": false,
     "suche_esc_laesst_editor_offen": false,
     "suche_treffer_aufgedeckt": false,
-    "ladeansicht": false,
-    "rail_fest": false,
+    "ladeansicht": true,
+    "rail_fest": true,
     "flaechen": false,
-    "listenkopf": false
+    "listenkopf": true
    },
    "rot": [
     "schrift",
@@ -1943,10 +1940,7 @@
     "suche_alle_ein_undo",
     "suche_esc_laesst_editor_offen",
     "suche_treffer_aufgedeckt",
-    "ladeansicht",
-    "rail_fest",
-    "flaechen",
-    "listenkopf"
+    "flaechen"
    ],
    "abweichungen": [],
    "klickgenauigkeit": "36/36"

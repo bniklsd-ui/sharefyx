@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
+updated: 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,17 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (B1.0 gebaut: Korpus, Spec und Writer-Probe, Basislinie steht)
+
+**Ergebnis.** Die Writer-Probe läuft in Chromium 151 und Firefox 153, Basislinie = Spec (0 Abweichungen, je 45 rot von 54 Zellen), der Selbsttest `soll_falsch` kippt in beiden Browsern genau `kaestchen`. Kein Produktcode. Schrittbasis `4d1d8c3`.
+**Gebaut.** `phase11_editor/probes/`: `p11_writer_spec.py` (Zellen mit `geschaerft_in`/`abnahme`/`vorhandensein`, `SOLL`, `RASTER_VORGABE`, `SUCHE_VORGABE`, `GEGENLAEUFE`) · `fixtures_p11/` (`01_tabelle_unter_text`, `02_notiz`, `03_raster`, `04_grenzen`, `MANIFEST.json`) · `p11_writer_probe.py` (b14 als Modul, Weiche wortgleich, sieben Spaces mit je vier Ordnern, `27_gross` nur lesend aus `fixtures_ed41`) · Belege `p11_writer_probe.json`, `p11_writer_probe_gegenlauf_soll_falsch.json` · `tests/test_p11_probe.py` (60 Fälle zusammen mit dem Rest von `phase11_editor/tests`).
+**Messwerte heute.** Klickgenauigkeit 36/36 in beiden Browsern (Hit-Test und getipptes Zeichen; Firefox 153 kennt `caretRangeFromPoint`, beide Hit-Test-Wege stimmen 36/36 überein: V230 damit erledigt) · Tastenkosten Median 1,6 ms (Chromium), 2,0 ms (Firefox), `27_gross` Zeile 1000 · Doppel-/Dreifachklick, Ziehen, Grenzen, `undo20` grün.
+**Befunde (datierte Korrekturen).** (1) `ebenen`: der Plan erwartete rot wegen Einzug < 16 px; gemessen ist der Inhaltseinzug 16,0 px je Ebene in Chromium (15,6 px in Firefox) — am Grenzwert, browserabhängig. Die Zelle misst deshalb den **sichtbaren Marker** je Ebene (Punkt oder Listenzeichen); heute keiner sichtbar → rot. Der Inhaltseinzug steht als Information im Beleg. (2) Die Zellen `raster_*`, `bytes_zelle`, `raster_op_*`, `raster_ablage_*`, `suche_*` prüfen heute nur Vorhandensein und knappe Wirkung (Selektoren: `RASTER_VORGABE`, `SUCHE_VORGABE` in der Spec; Vorschläge der Probe, die jeweiligen Schritte B1.9–B1.12 ziehen sie nach). (3) `bytes_zelle` heißt auch eine grüne Zelle der Darstellungs-Probe (V3); hier ist es die V8-Zelle. (4) `flaechen` zählt heute fünf Töne (Eingabefelder, Knöpfe ausgenommen), der Plan nannte vier; rot in beiden Fällen. (5) `rail_fest`: die Rail selbst läuft über (415 px), der Baum nicht — Zustand wie in Plan F3.
+**Messgerät.** Nach jedem Ziel Cursor zurück, Scroll auf 0, Koordinaten neu gemessen; Seite nie gescrollt. Je Browser frische Saat, Stopp über die PID-Datei im `finally`.
+**Messung.** `pytest` 2003 grün, 0 rot (406,2 s, bereinigte Umgebung) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB); Probe je Browser 54 Zellen, 45 rot, 0 Abweichungen.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 16:35–18:25 (2026-11-14), Abbruch am 5-Stunden-Limit nach 16:55, Fortsetzung 18:11, Eingriffe 1 (Fortsetzung nach Limit), kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.1 (Oberfläche: `ladeansicht`, `rail_fest`, `listenkopf`) — die drei Zellen sind rot und messen schon; ihre drei Gegenläufe (`ohne_wechsel`, `rail_scrollt`, `kopf_glas`) gehören in B1.1.
 
 ## Session stopped — 2026-11-14 (B0.3 gebaut: Probe-Instanz vorbereitet, Ausführung beim Nikinger)
 

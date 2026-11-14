@@ -97,7 +97,7 @@ def test_the_baseline_is_red_exactly_where_the_spec_expects_it(browser):
     assert roh["abweichungen"] == []
     assert not roh["seitenfehler"], roh["seitenfehler"]
     assert not roh["dialoge_nativ"], roh["dialoge_nativ"]
-    assert roh["rot"] == [n for n, z in spec.ZELLEN.items() if not z["basis"]]
+    assert roh["rot"] == [n for n in spec.ZELLEN if not spec.ERWARTET_BASIS[n]]
 
 
 @pytest.mark.parametrize("browser", BROWSER)

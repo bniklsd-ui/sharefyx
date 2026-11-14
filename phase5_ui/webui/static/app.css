@@ -252,7 +252,7 @@ h3 { font-size: var(--fs-body); }   /* 16px -- Untertitel (vor C1: 15px, kleiner
    (gilt für jeden Standard-Dunkel-Hintergrund; eine helle Fläche hinter dem Glas kann
    den Wert drücken — bewusst auf den dunklen App-Grund beschränken, nicht in hellen
    Kontexten verwenden).
-   Träger-Klassen, die .glass einsetzen: .overlay__panel, .update-banner, .list__head,
+   Träger-Klassen, die .glass einsetzen: .overlay__panel, .update-banner,
    .toast. Auswahl-Sheen für Listenzeilen ist eine *solide* Variante (Plan §4.C4, N8,
    Verbotsliste §0.3 Punkt 6) — die Auswahl darf nicht allein von Transparenz abhängen. */
 .glass {
@@ -433,6 +433,7 @@ select.input:focus {
 
 .rail {
   border-right: 1px solid var(--line);
+  overflow: hidden; /* P11 B1.1: nur .rail__tree scrollt */
   padding: var(--space) 0;
   display: flex;
   flex-direction: column;
@@ -686,7 +687,9 @@ select.input:focus {
   text-overflow: ellipsis;
 }
 
-.rail__tree { padding: 0 var(--space); }
+/* P11 B1.1 (F3): nur der Baum scrollt; "Alle Items" und das Konto stehen fest. */
+.rail__tree { padding: 0 var(--space); flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.rail__scope { padding: 0 var(--space); }
 
 .tree__group {
   font-size: 11px;
@@ -833,7 +836,9 @@ select.input:focus {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--surface-raised);
+  /* P11 B1.1 (F5, P11-V): der Kopf traegt den Ton seiner Flaeche (schwarz wie Liste und Rail)
+     und steht nicht mehr in den Glas-Sammelregeln unten. */
+  background: var(--bg-void);
   border-bottom: 1px solid var(--line);
 }
 
@@ -2974,7 +2979,6 @@ body.has-update-banner .shell { height: calc(100vh - var(--banner-h)); margin-to
    V85 (Self-Check in der Planung): der Fallback funktioniert unabhängig davon, ob der
    Browser `prefers-reduced-transparency` kennt -- `@supports` greift nur wenn die
    Capability vorhanden ist, der Default-Block läuft sonst. */
-.list__head,
 .overlay__panel,
 .update-banner,
 .toast {
@@ -2984,7 +2988,6 @@ body.has-update-banner .shell { height: calc(100vh - var(--banner-h)); margin-to
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .list__head,
   .overlay__panel,
   .update-banner,
   .toast {
@@ -2995,7 +2998,6 @@ body.has-update-banner .shell { height: calc(100vh - var(--banner-h)); margin-to
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .list__head,
   .overlay__panel,
   .update-banner,
   .toast {
@@ -3022,6 +3024,10 @@ body.has-update-banner .shell { height: calc(100vh - var(--banner-h)); margin-to
 .is-loading {
   position: relative;
 }
+/* P11 B1.1 (F1): beim Notizwechsel liegt das Geruest auf leerem Grund, nicht auf dem alten Text. */
+.detail.is-wechsel > *,
+/* die Markdown-Zeichen der aktiven Zeile setzen `visibility: visible` und blieben sonst als "#" stehen */
+.detail.is-wechsel .CodeMirror span.cm-formatting { visibility: hidden; }
 .is-loading::after {
   content: "";
   position: absolute;

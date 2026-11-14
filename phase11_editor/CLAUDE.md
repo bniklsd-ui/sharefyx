@@ -10,13 +10,13 @@ down:
   - anker.json                                       # die Anker des Plans, maschinenlesbar (P11-W)
   - ../docs/concepts/PHASE10_5_CLOSEOUT_HANDOVER.md  # 📕 Einstieg, Vormerkungen
   - ../docs/concepts/phase10_5_editor_4_1_plan.md    # 📗 Befunde F1–F14, Verträge §4
-updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
+updated: 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot von 54, Gegenläufe kippen genau) | 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
 ---
 # Phase 11 — Editor in Writer-Optik
 
 > **Auftrag:** der Editor sieht aus wie ein Word- oder Writer-Dokument, die Datei bleibt Markdown. Tabellen bearbeitet man
 > wie in Excel. Danach folgt die Oberfläche festen Regeln. Block 1 wird als **`v4.1.0`** ausgeliefert; Zwischenstände gehen
-> nur auf die Probe-Instanz. **Stand: B1.0 gebaut (Writer-Probe, Basislinie gemessen); B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
+> nur auf die Probe-Instanz. **Stand: B1.1 gebaut (Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf); B1.0 Writer-Probe steht; B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
 
 ## Modulstatus
 
@@ -26,7 +26,7 @@ updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter
 | B0.2 | Baseline der Aufzeichnung | Claude Code | ✅ 2026-11-14 |
 | B0.3 | Probe-Instanz (zweiter Dienst auf dieser VM) | Claude Code + Nikinger | Code ✅ 2026-11-14, Ausführung beim Nikinger (Befehle unten) |
 | B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ✅ 2026-11-14 |
-| B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ⬜ |
+| B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ✅ 2026-11-14 |
 | B1.2 | Typografie und Flächen 🖼 | Claude Code | ⬜ |
 | B1.3 | Renderer-Fassade und Sicherheit (marked 18.1.3) | Ausführer | ⬜ |
 | B1.4 | Erweiterungen und Konformität | Ausführer | ⬜ |
@@ -58,15 +58,15 @@ updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter
 ## Abnahmestand
 
 **34 Zeilen** (P11-1–34), Kriterien wortgleich im Plan §4. Zählregel: ✅ erfüllt mit Beleg · ⚠️ erfüllt in anderer Form ·
-⬜ offen. **Summe: 2 ✅ · 0 ⚠️ · 32 ⬜ (von 34).**
+⬜ offen. **Summe: 4 ✅ · 0 ⚠️ · 30 ⬜ (von 34).**
 
 | # | Kurz | Stand | # | Kurz | Stand |
 |---|---|---|---|---|---|
 | 1 | INDEX dauerhaft entlastet | ✅ 10.149 B (≤ 32.960), `test_index_karten.py` | 18 | Tabelle nie breiter als der Container | ⬜ |
 | 2 | Baseline im Head | ✅ Tabelle "Baseline B0.2" | 19 | Suchen und Ersetzen | ⬜ |
-| 3 | Probe-Instanz läuft | ⬜ Befehle im Head, Ausführung beim Nikinger | 20 | Ladeansicht ohne alte Notiz | ⬜ |
-| 4 | Eine Wahrheit, GFM ≥ 95 % | ⬜ | 21 | Rail-Fußzeile fest | ⬜ |
-| 5 | Sicherheit zweischichtig | ⬜ | 22 | Zwei Flächentöne; Listenkopf | ⬜ |
+| 3 | Probe-Instanz läuft | ⬜ Befehle im Head, Ausführung beim Nikinger | 20 | Ladeansicht ohne alte Notiz | ✅ `ladeansicht` grün, beide Browser |
+| 4 | Eine Wahrheit, GFM ≥ 95 % | ⬜ | 21 | Rail-Fußzeile fest | ✅ `rail_fest` grün, beide Browser |
+| 5 | Sicherheit zweischichtig | ⬜ | 22 | Zwei Flächentöne; Listenkopf | ⬜ Listenkopf ✅ (`listenkopf`), Flächen mit B1.2 |
 | 6 | Editor-Modus ohne Widersprüche | ⬜ | 23 | Byte-Vertrag V1–V8 | ⬜ |
 | 7 | Schrift wie die Lesesicht | ⬜ | 24 | Budget, drei Korridore | ⬜ |
 | 8 | Keine Zeichen außerhalb des Cursor-Elements | ⬜ | 25 | Darstellungs-Gate | ⬜ |
@@ -180,13 +180,12 @@ Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Z
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-14 (B1.0 gebaut: Korpus, Spec und Writer-Probe, Basislinie steht)
+## Session stopped — 2026-11-14 (B1.1 gebaut: Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf)
 
-**Ergebnis.** Die Writer-Probe läuft in Chromium 151 und Firefox 153, Basislinie = Spec (0 Abweichungen, je 45 rot von 54 Zellen), der Selbsttest `soll_falsch` kippt in beiden Browsern genau `kaestchen`. Kein Produktcode. Schrittbasis `4d1d8c3`.
-**Gebaut.** `phase11_editor/probes/`: `p11_writer_spec.py` (Zellen mit `geschaerft_in`/`abnahme`/`vorhandensein`, `SOLL`, `RASTER_VORGABE`, `SUCHE_VORGABE`, `GEGENLAEUFE`) · `fixtures_p11/` (`01_tabelle_unter_text`, `02_notiz`, `03_raster`, `04_grenzen`, `MANIFEST.json`) · `p11_writer_probe.py` (b14 als Modul, Weiche wortgleich, sieben Spaces mit je vier Ordnern, `27_gross` nur lesend aus `fixtures_ed41`) · Belege `p11_writer_probe.json`, `p11_writer_probe_gegenlauf_soll_falsch.json` · `tests/test_p11_probe.py` (60 Fälle zusammen mit dem Rest von `phase11_editor/tests`).
-**Messwerte heute.** Klickgenauigkeit 36/36 in beiden Browsern (Hit-Test und getipptes Zeichen; Firefox 153 kennt `caretRangeFromPoint`, beide Hit-Test-Wege stimmen 36/36 überein: V230 damit erledigt) · Tastenkosten Median 1,6 ms (Chromium), 2,0 ms (Firefox), `27_gross` Zeile 1000 · Doppel-/Dreifachklick, Ziehen, Grenzen, `undo20` grün.
-**Befunde (datierte Korrekturen).** (1) `ebenen`: der Plan erwartete rot wegen Einzug < 16 px; gemessen ist der Inhaltseinzug 16,0 px je Ebene in Chromium (15,6 px in Firefox) — am Grenzwert, browserabhängig. Die Zelle misst deshalb den **sichtbaren Marker** je Ebene (Punkt oder Listenzeichen); heute keiner sichtbar → rot. Der Inhaltseinzug steht als Information im Beleg. (2) Die Zellen `raster_*`, `bytes_zelle`, `raster_op_*`, `raster_ablage_*`, `suche_*` prüfen heute nur Vorhandensein und knappe Wirkung (Selektoren: `RASTER_VORGABE`, `SUCHE_VORGABE` in der Spec; Vorschläge der Probe, die jeweiligen Schritte B1.9–B1.12 ziehen sie nach). (3) `bytes_zelle` heißt auch eine grüne Zelle der Darstellungs-Probe (V3); hier ist es die V8-Zelle. (4) `flaechen` zählt heute fünf Töne (Eingabefelder, Knöpfe ausgenommen), der Plan nannte vier; rot in beiden Fällen. (5) `rail_fest`: die Rail selbst läuft über (415 px), der Baum nicht — Zustand wie in Plan F3.
-**Messgerät.** Nach jedem Ziel Cursor zurück, Scroll auf 0, Koordinaten neu gemessen; Seite nie gescrollt. Je Browser frische Saat, Stopp über die PID-Datei im `finally`.
-**Messung.** `pytest` 2003 grün, 0 rot (406,2 s, bereinigte Umgebung) · `doc_health` 0 · `ui_budget` 6/6 (238,1 / 74,0 / 253,2 KB); Probe je Browser 54 Zellen, 45 rot, 0 Abweichungen.
-**P11-33.** Sonnet 5.5, Effort high, Wanduhr 16:35–18:25 (2026-11-14), Abbruch am 5-Stunden-Limit nach 16:55, Fortsetzung 18:11, Eingriffe 1 (Fortsetzung nach Limit), kein Auslöser aus §2.3.
-**Nächster Schritt.** B1.1 (Oberfläche: `ladeansicht`, `rail_fest`, `listenkopf`) — die drei Zellen sind rot und messen schon; ihre drei Gegenläufe (`ohne_wechsel`, `rail_scrollt`, `kopf_glas`) gehören in B1.1.
+**Ergebnis.** Die Zellen `ladeansicht`, `rail_fest`, `listenkopf` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 42 rot von 54, 0 Abweichungen); jeder der drei Gegenläufe kippt in beiden Browsern genau seine Zelle. Schrittbasis `a1a6eff`. P11-20 und P11-21 ✅, P11-22 bleibt ⬜ (Flächen-Teil mit B1.2, Listenkopf ✅).
+**Gebaut.** `loading.js`: Option `wechselKlasse`, gesetzt und entfernt im Zweig von `is-loading` · `editor.js` `selectItem`: `is-wechsel` nur bei `shellEl.dataset.view === "detail"` · `app.html`/`tree.js`: `#rail-scope` zwischen Baum und Konto, `renderScopeRow` schreibt dorthin · `app.css`: `.rail` `overflow: hidden`, `.rail__tree` scrollt allein, `.detail.is-wechsel`, `.list__head` mit `var(--bg-void)` und nicht mehr in den Glas-Sammelregeln (Feedback 5, P11-V). Tests: `test_b1_1_oberflaeche.py` (4); zwei alte Wächter nachgezogen (`test_static_routes.py` Listenkopf-Ton, `test_loading_state.py` Signatur). Spec: `GRUEN_SEIT`, `STAENDE`/`STAND` = B1.1, drei Gegenläufe `ohne_wechsel`, `rail_scrollt`, `kopf_glas` mit statischen Patches an einer Kopie.
+**Befund (behoben).** Das erste Nachher-Bild zeigte ein stehendes „#": `.sfx-active-line .cm-formatting` setzt `visibility: visible` und überstimmte `> *`. Die Regel trägt jetzt `.detail.is-wechsel .CodeMirror span.cm-formatting`. Die Zelle `ladeansicht` misst Text und Titel, nicht dieses Zeichen; sie blieb grün (Messlücke, B1.14 kann sie schärfen).
+**Bilder** (`docs/screenshots/p11_b1_1_*`, 2x, Claude Code hat jedes gelesen). `ladeansicht_vorher`: bei 450 ms steht die alte Notiz voll lesbar unter dem Streifengerüst · `_nachher`: dasselbe Gerüst auf leerem Grund, kein Text mehr · `rail_vorher`: bei 620 px Höhe läuft die Rail über, „Alle Items", Einstellungen und Abmelden sind nicht im Bild · `_nachher`: der Baum scrollt, „Alles / Alle Items", Einstellungen und Abmelden stehen fest unten · `listenkopf_vorher`: Kopf (Breadcrumb, Suche, Filter) als graublaue Glasfläche mit Rahmen über der schwarzen Liste · `_nachher`: derselbe Kopf schwarz wie Liste und Rail, nur der Trennstrich bleibt.
+**Messung.** `pytest` 2015 (2 rot im ersten Lauf: Signatur-Wächter und Anker-Dopplung, beide behoben und einzeln grün; kein zweiter Volllauf) · `doc_health` 0 · `ui_budget` 6/6 (238,6 / 74,0 / 253,8 KB) · Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt · `plan_anker.py` Exit 0 für alle offenen Schritte (Zeilen in `anker.json` sind um 3–5 Zeilen gewandert, Texte stimmen).
+**P11-33.** Sonnet 5.5, Effort medium, Wanduhr 18:21–18:55 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.2 (Typografie und Flächen), Startauftrag im Head.

@@ -84,7 +84,7 @@
   ]
  },
  "B1.1": {
-  "status": "offen",
+  "status": "erledigt",
   "anker": [
    {
     "datei": "phase5_ui/webui/static/js/editor.js",

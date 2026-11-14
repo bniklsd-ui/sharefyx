@@ -88,7 +88,8 @@ def test_the_loading_module_offers_the_two_hundred_millisecond_default():
     """Der Plan nennt die Signatur wörtlich: `withLoading(el, promise, { delayMs = 200 } = {})`.
     Darunter 200 ms gibt es kein Flackern (Z4: „Ladezustand genau ab 200 ms")."""
     source = _read("loading.js")
-    assert "export function withLoading(el, promise, { delayMs = 200 } = {})" in source, (
+    # P11 B1.1 (2026-11-14): die Signatur trägt zusätzlich `wechselKlasse = null` (Plan Block 1, B1.1 Nr. 1).
+    assert "export function withLoading(el, promise, { delayMs = 200, wechselKlasse = null } = {})" in source, (
         "die Signatur ist Teil des Plans — eine andere wäre eine stille Abweichung"
     )
     assert 'classList.add("is-loading")' in source

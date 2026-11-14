@@ -246,11 +246,15 @@ _z("rail_fest", False, "B1.1", "P11-21", "F3: die Rail scrollt als Ganzes, Einst
 _z("flaechen", False, "B1.2", "P11-22", "F2: vier Flaechentoene im Editor")
 _z("listenkopf", False, "B1.1", "P11-22", "F5/P11-V: der Listenkopf traegt Glas statt des Tons seiner Flaeche")
 
-ERWARTET_BASIS = {n: z["basis"] for n, z in ZELLEN.items()}
+#: Zellen, die ein Schritt gruen gemacht hat: Zelle -> Schritt. `basis` bleibt die Basislinie von B1.0 (Plan B1.0
+#: Nr. 4); erwartet **heute** (`ERWARTET_BASIS`) ist sie gruen, sobald ihr Schritt in `STAENDE` steht.
+GRUEN_SEIT = {"ladeansicht": "B1.1", "rail_fest": "B1.1", "listenkopf": "B1.1"}
 
-STAENDE = ["B1.0"]
-STAND = "B1.0"
-BELEG_JE_STAND = {"B1.0": "p11_writer_probe.json"}
+STAENDE = ["B1.0", "B1.1"]
+STAND = "B1.1"
+BELEG_JE_STAND = {"B1.1": "p11_writer_probe.json"}
+
+ERWARTET_BASIS = {n: z["basis"] or GRUEN_SEIT.get(n) in STAENDE for n, z in ZELLEN.items()}
 
 #: Selektoren, die die Probe fuer Funktionen verlangt, die erst spaetere Schritte bauen. Vorgaben **der
 #: Probe**, abgeleitet aus dem Plan; ein Schritt darf sie aendern, muss dann diese Tabelle nachziehen.
@@ -268,6 +272,17 @@ SUCHE_VORGABE = {"feld": ".sfx-suche input[type=search]", "ersetzen": ".sfx-such
 GEGENLAEUFE: dict[str, dict] = {
     # B1.0 Rot-Probe: ein falsches Soll fuer `kaestchen` (vier Aufgaben erwartet, `02_notiz` hat drei).
     "soll_falsch": {"soll": {"kaestchen": {"aufgaben": 4}}, "kippt": ["kaestchen"]},
+    # B1.1 Rot-Proben: je ein Patch an einer **Kopie** der statischen Dateien (jeder Anker genau einmal).
+    "ohne_wechsel": {"static": {"js/editor.js": [("{ wechselKlasse: wechsel }", "{}")]}, "kippt": ["ladeansicht"]},
+    "rail_scrollt": {"static": {"app.css": [
+        (".rail__tree { padding: 0 var(--space); flex: 1 1 auto; min-height: 0; overflow-y: auto; }",
+         ".rail__tree { padding: 0 var(--space); }")]}, "kippt": ["rail_fest"]},
+    "kopf_glas": {"static": {"app.css": [
+        ("\n.overlay__panel,\n.update-banner,\n.toast {\n  background: var(--surface-raised);",
+         "\n.list__head,\n.overlay__panel,\n.update-banner,\n.toast {\n  background: var(--surface-raised);"),
+        ("  .overlay__panel,\n  .update-banner,\n  .toast {\n    background: var(--glass-bg);",
+         "  .list__head,\n  .overlay__panel,\n  .update-banner,\n  .toast {\n    background: var(--glass-bg);")]},
+        "kippt": ["listenkopf"]},
 }
 
 

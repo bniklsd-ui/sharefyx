@@ -11,6 +11,7 @@ import { openNewFolderDialog, openRenameFolderDialog } from "./dialogs.js";
 import { iconSvg } from "./icons.js";
 
 var railTreeEl;
+var railScopeEl;
 var homeButtonEl;
 
 // P10.5 Block 9 (RE-4): das Kontextmenue am Ordner. `folderMenuTarget` haelt den Ordner, auf
@@ -346,7 +347,7 @@ function renderScopeRow() {
   // an den Spaces-Block, und der Leser sucht die "Kippschalter"-Funktion an einer Stelle,
   // die nicht als eigene Gruppe erkennbar ist. Die Gruppe heißt "Alles" (analog "Mein
   // Space" / "Verbundene Spaces"), die Schaltfläche selbst bleibt "Alle Items".
-  railTreeEl.appendChild(el("div", "tree__group", "Alles"));
+  railScopeEl.appendChild(el("div", "tree__group", "Alles"));
   var button = el("button", "tree__scope");
   button.type = "button";
   button.appendChild(el("span", "rail__label", "Alle Items"));
@@ -357,7 +358,7 @@ function renderScopeRow() {
       return navigateAll();
     }).catch(reportUnexpectedError);
   });
-  railTreeEl.appendChild(button);
+  railScopeEl.appendChild(button);
 }
 
 // Phase 8.6 Block C C4 (Plan §5.4): exportiert, weil der Space-Klick in der Übersicht
@@ -398,6 +399,7 @@ export function activateView(spaceName) {
 
 export function renderRail() {
   railTreeEl.textContent = "";
+  railScopeEl.textContent = "";
   // Phase 8.6 Block C C2 (Plan §5.2): "Alle Items" wandert von ganz oben hinter die Spaces —
   // der "Kippschalter" zwischen Space-Sicht und globaler Sicht ist jetzt das LETZTE Element
   // im Rail, nicht das erste. Der Nikinger wollte "Alle Items" nicht mehr als prominentesten
@@ -427,5 +429,6 @@ export function renderRail() {
 
 export function init() {
   railTreeEl = document.getElementById("rail-tree");
+  railScopeEl = document.getElementById("rail-scope");
   homeButtonEl = document.getElementById("home-button");
 }

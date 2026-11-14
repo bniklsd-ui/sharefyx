@@ -1617,7 +1617,7 @@ def test_layer3_elements_keep_surface_tone():
       - `.detail__graph` (die Karte im Detail-Slot, `--surface`)
       - `.update-banner` (transient am oberen Rand, `--surface-raised`)
       - `.editor__head` (sticky Editor-Kopf, `--surface-raised`)
-      - `.list__head` (sticky Listen-Kopf, `--surface-raised`)
+      - `.list__head` (sticky Listen-Kopf, seit P11 B1.1 `--bg-void`)
 
     Wer nach H-R.1 die Karte versehentlich auf `--bg-void` zieht (sie würde auf dem
     schwarzen Slot verschwinden), fängt diesen Test.
@@ -1632,7 +1632,8 @@ def test_layer3_elements_keep_surface_tone():
         (".overview__graph", "var(--surface)"),
         (".update-banner", "var(--surface-raised)"),
         (".editor__head", "var(--surface-raised)"),
-        (".list__head", "var(--surface-raised)"),
+        # P11 B1.1 (2026-11-14, P11-V): der Listenkopf traegt den Ton seiner Flaeche (schwarz).
+        (".list__head", "var(--bg-void)"),
     )
     for sel, expected in cases:
         body = _block_body(css, sel)
