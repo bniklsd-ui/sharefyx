@@ -107,7 +107,7 @@ updated: 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter
   ```
   SHAREFYX_RELEASES_DIR=/opt/sharefyx/staging-releases SHAREFYX_CURRENT_LINK=/opt/sharefyx/staging SHAREFYX_SERVICE=sharefyx-staging SHAREFYX_PORT=8766 SHAREFYX_ALLOW_STALE_UPDATELOG=1 SHAREFYX_SYSTEMCTL="sudo systemctl" phase5_ui/scripts/deploy.sh main
   ```
-  **v. Gate gegen Port 8766** (`<v>` = Badge `.rail__version` in `phase5_ui/static/app.html`, derzeit `v4.0.2`; `<sha>` = das Feld `sha` der JSON-Zeile aus iv; ohne `--current-link` prüfte das Skript das Release der Produktion und meldete grün für das falsche):
+  **v. Gate gegen Port 8766** (`<v>` = Badge `.rail__version` in `phase5_ui/webui/static/app.html`, derzeit `v4.0.2`; `<sha>` = das Feld `sha` der JSON-Zeile aus iv; ohne `--current-link` prüfte das Skript das Release der Produktion und meldete grün für das falsche):
   ```
   phase8_5_picker_release/scripts/health_gate.sh --port=8766 --current-link=/opt/sharefyx/staging --expected-version=<v> --expected-sha=<sha>
   ```

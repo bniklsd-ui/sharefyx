@@ -310,6 +310,7 @@ diesmal in der Tabelle (P11-7 bis P11-13 und P11-26).
 | `[Text]{.rot}` zeigt wieder Klammern | die Format-Zeichen kommen nur aus dem Overlay, nicht aus `getLineTokens` |
 | `import()` liefert 404 nur im Gegenlauf | die Kopie der statischen Dateien ist älter als der Arbeitsbaum |
 | `test_index_lines_clean` rot | eine neue `.md` ohne Zeile in der Karte |
+| `test_index_shortening` rot (`die neue Zeile kommt nicht genau einmal vor`) nach dem Nachziehen einer Größenangabe | die Kartenzeile ist ein eingefrorener Kürzungs-Beleg (P10.5): Angabe zurücknehmen — so geschehen 2026-11-14 bei `sichtpruefung_automation_conventions.md` und `INDEX_ENTRIES_ARCHIVE.md` |
 | `test_table_shape` rot („Kopf 3 vs. Zeile 5") | ein `\|` in einem Code-Span einer Tabellenzeile teilt die Zelle trotzdem: als `\|` schreiben (so geschehen 2026-11-14) |
 | Budget-Wächter rot ohne Größenänderung | neue Datei unter `static/` in keiner Liste von `static_payload_files()` |
 | Anker-Wächter rot | ein früherer Schritt hat den String geändert: `anker.json` nachziehen, kein Fehler deines Schritts |
