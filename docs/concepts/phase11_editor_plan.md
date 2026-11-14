@@ -132,6 +132,9 @@ Blue/Green-Umschalten · ein Leseweg für Feedback.
 - **Eine Prüfung, die nicht rot werden kann, zählt nicht.** Jeder Schritt nennt, wie man seine Zellen rot bekommt. Fällt ein
   Gegenlauf grün aus, ist er zahnlos: neu bauen, für die Szene von heute.
 - Nie gegen den echten `DATA_ROOT`, die echte `auth.sqlite3`, den Keyring oder den laufenden Dienst.
+- **Gegenlauf-Belege ohne Rohdaten** (2026-11-14): die Writer-Probe schreibt in `p11_writer_probe_gegenlauf_<name>.json` nur
+  `zellen`, `gekippt`, `kippt_genau` (≤ 16 KB, Wächter `test_counter_run_evidence_carries_no_raw_data`); die Rohdaten liegen unter
+  `/tmp/p11_writer_probe_gegenlauf_<name>_roh.json`. Ein Gegenlauf läuft immer mit `--browser=beide`.
 
 ### §2.3 Rückgabe-Auslöser (Stopp, Meldung im Session-Block)
 

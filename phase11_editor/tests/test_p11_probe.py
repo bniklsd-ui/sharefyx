@@ -139,6 +139,21 @@ def test_every_counter_run_flips_exactly_its_cells_in_both_browsers(name):
         assert not beleg["browser"][browser]["seitenfehler"]
 
 
+#: [2026-11-14, Orchestrierung nach B1.1] Ein Gegenlauf-Beleg trägt nur den Beweis (`zellen`, `gekippt`,
+#: `kippt_genau`), keine Rohdaten: B1.14 verlangt einen Gegenlauf je Zelle — mit `roh` (≈ 19 KB je Browser)
+#: wären das ≈ 3 MB JSON im Repo. Die Rohdaten schreibt die Probe nach /tmp.
+GEGENLAUF_BELEG_MAX = 16 * 1024
+
+
+@pytest.mark.parametrize("name", sorted(spec.GEGENLAEUFE))
+def test_counter_run_evidence_carries_no_raw_data(name):
+    pfad = _gegenlauf(name)
+    beleg = _laden(pfad)
+    for browser, eintrag in beleg["browser"].items():
+        assert "roh" not in eintrag, "%s: %s trägt Rohdaten" % (pfad.name, browser)
+    assert pfad.stat().st_size <= GEGENLAUF_BELEG_MAX, "%s: %d B" % (pfad.name, pfad.stat().st_size)
+
+
 @pytest.mark.parametrize("name", sorted(spec.GEGENLAEUFE))
 def test_every_counter_run_anchor_exists_exactly_once_today(name):
     gl = spec.GEGENLAEUFE[name]

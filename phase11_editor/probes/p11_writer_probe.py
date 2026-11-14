@@ -1001,6 +1001,15 @@ def main() -> int:
         beleg["kippt_soll"] = sorted(spec.GEGENLAEUFE[GEGENLAUF]["kippt"])
         beleg["kippt_genau"] = all(r["gekippt"] == beleg["kippt_soll"] for r in beleg["browser"].values())
         ziel = HIER / ("p11_writer_probe_gegenlauf_%s.json" % GEGENLAUF)
+        # [2026-11-14, Orchestrierung nach B1.1] Der Gegenlauf-Beleg trägt nur den Beweis (`zellen`,
+        # `gekippt`, `kippt_genau`); die Rohdaten (`roh`, ≈ 19 KB je Browser) gehen nach /tmp. B1.14 baut
+        # einen Gegenlauf je Zelle — mit Rohdaten wären das ≈ 3 MB JSON im Repo. Wächter:
+        # `test_counter_run_evidence_carries_no_raw_data`.
+        roh_ziel = Path("/tmp") / ("p11_writer_probe_gegenlauf_%s_roh.json" % GEGENLAUF)
+        roh_ziel.write_text(json.dumps(beleg, ensure_ascii=False) + "\n", encoding="utf-8")
+        for eintrag in beleg["browser"].values():
+            eintrag.pop("roh", None)
+            eintrag.pop("platte_bytes_zelle", None)
     elif BROWSER == "beide":
         ziel = RESULT
     else:
