@@ -184,7 +184,7 @@ Blocks plant eine eigene kurze Planungssitzung gegen den Stand nach `v4.1.0`.
 - **2.1 Regelwerk** `docs/concepts/ui_regeln.md` (neu), höchstens 15 Regeln, jede messbar: Textkontrast ≥ 4,5 : 1 · sichtbarer
   Fokus an jedem bedienbaren Element · Zielgröße ≥ 24 × 24 px · höchstens zwei Schriftfamilien · Abstände auf dem 8-px-Raster ·
   je Ebene ein Flächenton · jeder Zustand (Ruhe, Hover, Aktiv, Gesperrt, Fokus) unterscheidbar · alles per Tastatur erreichbar,
-  Esc schließt die oberste Ebene · kein Ladezustand zeigt alten Inhalt · jede Fehlermeldung nennt, was zu tun ist.
+  Esc schließt die oberste Ebene · kein Ladezustand zeigt alten Inhalt · jede Fehlermeldung nennt, was zu tun ist. *(Kandidat 2026-11-14, Befund aus den B1.1-Bildern: eine scrollende Fläche zeigt, dass sie scrollt — der Rail-Baum endet heute sichtbar bei einem Eintrag, ohne Hinweis auf mehr darunter.)*
 - **2.2 Regel-Probe** `p11_regeln_probe.py`: misst jede Regel in fünf Ansichten (Übersicht, Liste, Editor, Lesesicht,
   Einstellungen), Basislinie rot, je Regel ein Gegenlauf.
 - **2.3 Fixes** je Regel, bis die Probe grün ist; Bildurteil Claude Code, Sichtung Nikinger.
