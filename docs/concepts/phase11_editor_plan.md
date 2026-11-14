@@ -281,7 +281,7 @@ diesmal in der Tabelle (P11-7 bis P11-13 und P11-26).
 | V227 | ✅ 2026-11-14: die Staging-Unit lädt denselben verschlüsselten DEK wie die Produktion (dieselbe Datei `/etc/sharefyx/auth-dek.cred`) bei eigener `auth.sqlite3` — **gewollt** (Nikinger 2026-11-14) | — | — |
 | V228 | ✅ 2026-11-14: die installierte Staging-Unit läuft aus `/opt/sharefyx/current`; `deploy.sh` kennt `SHAREFYX_CURRENT_LINK`, `SHAREFYX_SERVICE`, `SHAREFYX_PORT` — eigener Symlink, Befehle in B0.3 | — | — |
 | V229 | Form echter Daten: die größte Notiz (1836 Zeilen), Fabians Tabellen, `<br>` in Zellen | B1.15 | Korpus deckt sie |
-| V230 | Browser-Hit-Test in Firefox: `caretRangeFromPoint` fehlt oder weicht ab, dann `caretPositionFromPoint` | B1.0 | Probe braucht beide Wege |
+| V230 | ✅ 2026-11-14 (B1.0): Firefox 153 kennt `caretRangeFromPoint`; beide Hit-Test-Wege stimmen 36/36 überein | — | — |
 | V231 | ✅ 2026-11-14: die Lesart P11-V trifft (Nikinger, am Vergleichsbild Ist/Variante A) | — | — |
 | V232 | Icons „durchgestrichen" und „Aufgabe" im Sprite (`build_icon_sprite.py`) | B1.8 | fehlen heute |
 | V233 | Wirksame Kontextgrenze des Ausführers in opencode | vor jedem E-Schritt | ≤ 200.000 (Bedarf 2) |
