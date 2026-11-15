@@ -207,11 +207,11 @@
      ]
     },
     "kante": {
-     "absatz": 558,
+     "absatz": 352,
      "ueberschriften": {
-      "h1": 578,
-      "h2": 588,
-      "h3": 598
+      "h1": 372,
+      "h2": 382,
+      "h3": 392
      }
     },
     "kaestchen": {
@@ -282,18 +282,18 @@
       null
      ],
      "inhalt": [
-      568,
-      576,
-      584
+      362,
+      370,
+      378
      ]
     },
     "tabelle_breite": {
-     "container": 1398,
+     "container": 1410,
      "huellen": [
       {
-       "breite": 736,
+       "breite": 1136,
        "scroll": 1407,
-       "client": 736
+       "client": 1136
       }
      ],
      "seite_breiter": false
@@ -512,8 +512,8 @@
      "marken": 4
     },
     "tastenkosten": {
-     "median": 1.6000000089406967,
-     "p95": 3,
+     "median": 1.7999999970197678,
+     "p95": 3.2999999970197678,
      "n": 60,
      "text_wie_vorher": true
     },
@@ -1152,11 +1152,11 @@
      ]
     },
     "kante": {
-     "absatz": 558,
+     "absatz": 352,
      "ueberschriften": {
-      "h1": 577.63330078125,
-      "h2": 585.8499755859375,
-      "h3": 593.2833251953125
+      "h1": 371.6333312988281,
+      "h2": 379.8500061035156,
+      "h3": 387.2833251953125
      }
     },
     "kaestchen": {
@@ -1227,18 +1227,18 @@
       null
      ],
      "inhalt": [
-      568.1666870117188,
-      575.7333374023438,
-      583.2999877929688
+      362.16668701171875,
+      369.73333740234375,
+      377.29998779296875
      ]
     },
     "tabelle_breite": {
-     "container": 1398,
+     "container": 1410,
      "huellen": [
       {
-       "breite": 736,
+       "breite": 1136,
        "scroll": 1359,
-       "client": 736
+       "client": 1136
       }
      ],
      "seite_breiter": false

@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-14 (B1.2: Session-Block B1.1 rotiert) | 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
+updated: 2026-11-15 (P11 B1.2b: Größenangaben Head und Session-Archiv nachgezogen) | 2026-11-14 (B1.2: Session-Block B1.1 rotiert) | 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,19 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-14 (B1.2 gebaut: Schrift der Lesesicht, Lesebreite 46rem, zwei Flächentöne, tote Teile weg)
+
+**Ergebnis.** `schrift`, `flaechen`, `tabelle_breite` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 40 rot von 54, 0 Abweichungen); `klick30` 36/36 in beiden, `tastenkosten` Median 1,6 ms (Firefox 2) bei p95 3 ms. Die drei Gegenläufe `mono_zurueck`, `vier_toene`, `tabelle_ohne_scroll` kippen in beiden Browsern genau ihre Zelle (Belege je ≈ 6,5 KB, ohne Rohdaten). Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt (nur Zeitwerte und ein `cursor_draussen` 15→14 durch die neue Schrift). Schrittbasis `b009698`. P11-7, P11-18, P11-22 ✅.
+**Gebaut.** `app.css`: `.CodeMirror` Plex Sans `--fs-body`, Zeilenhöhe **26 px** (1,6 × 16 gerundet; das feste px bleibt, sonst springen Zeilen, der Wächter `test_knopfleiste_word` verlangt px), Überschriften `--fs-page/-title/-body`, `.cm-header` und `.cm-comment` mit `line-height: 0`, Code Plex Mono 13 px · `--lesebreite: 46rem` an `.CodeMirror-lines` (content-box, mittig), `.editor__textarea` und `.preview` (Padding-Formel) · `.preview:not(.sfx-tabelle) table` scrollt in sich · `--leiste`, `--panel-body` = `--editor-bg`, Kopfdaten und Anhängen auf `--leiste` (vorher fünf Töne, jetzt zwei) · tot: `#editor-preview`, `editorPreviewEl`, `.toolbar-btn--wide`. `editor.js`: `cm.refresh()` nach `document.fonts.ready` (V225; Abweichung vom Pfad „nur tote Teile“, anders nicht machbar). Tests: `test_b1_2_typografie.py` (7); nachgezogen: `test_static_routes.py` (zwei Leisten-Wächter), Docstring in `test_knopfleiste_word.py`. Spec: `GRUEN_SEIT`, Stand B1.2, drei Gegenläufe.
+**Randbefund (behoben).** Das abgeschnittene Zeichen war `.version-band__number` („v1“): `.CodeMirror` ist `position: relative` und lag über der Nummer, nur ein Strich am Rand blieb. Jetzt `z-index: 1`, `pointer-events: none`; im Bild steht „v1“ ganz. Die Nummer liegt im Rand links neben der Textspalte.
+**V225.** Sprung auf Zeile 1500 in `27_gross` landet im Bild (Zeile 1485–1513 sichtbar, Cursorzeile mittig), mit `cm.scrollIntoView` und mit `scrollTo(heightAtLine)`; Klicks 36/36.
+**Lesebreite 46rem** (736 px, rund 85 Zeichen): am Bild bleibt die breite Tabelle in beiden Sichten im Rahmen und scrollt, Absätze brechen ruhig um; Editor und Lesesicht haben gemessen die gleiche Spalte (736 px, Mitte um 6 px versetzt wegen des Editor-Randes). Lesesicht vorher 1312 px und Tabelle 1407 px.
+**Bilder** (`docs/screenshots/p11_b1_2_*`, 2x, jedes gelesen). `02_notiz_oben_vorher`: Plex Mono 13 px über die ganze Breite, Überschriften klein, links ein heller Randstreifen · `_nachher`: Plex Sans, Textspalte mittig, Überschriften 22/18/16, eine Fläche · `02_notiz_unten_vorher`: Tabellenende, Code und Schluss in Mono, links unten ein Strich · `_nachher`: Tabelle in der Spalte abgeschnitten (scrollt), Code Mono 13 px, „v1“ unten links · `27_gross_1500_vorher`/`_nachher`: Zeile 1296 mit Cursor mittig, Mono links gegen Plex Sans mittig · `lesesicht_vorher`: Text und Tabelle über die volle Breite · `_nachher`: Spalte 736 px, Tabelle begrenzt.
+**Befunde ohne Eingriff.** Listenebene 3 im Editor lila (CM-Standard `cm-keyword`, Theme in B1.5) · Lesesicht zeigt die Unterpunkte als Absatz „- Untergeordneter …“ (Vor-Escapen, B1.3) · `.cm-strong` 700 wird auf 620 der Variablenschrift begrenzt (wie die Lesesicht).
+**Messung.** `pytest` 2037 grün, 6:38 (nach der letzten Änderung; der erste Volllauf hatte zwei rote alte Leisten-Wächter, nachgezogen) · `doc_health` 0 · `ui_budget` 6/6 (239,8 / 74,0 / 255,0 KB) · `plan_anker.py` Exit 0 für alle offenen Schritte, B1.2 `erledigt`.
+**P11-33.** Sonnet 5.5, Effort high, Wanduhr 18:57–19:34 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
+**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), Startauftrag im Head.
 
 ## Session stopped — 2026-11-14 (B1.1 gebaut: Ladeansicht, feste Rail-Fußzeile, schwarzer Listenkopf)
 

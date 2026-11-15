@@ -10,13 +10,13 @@ down:
   - anker.json                                       # die Anker des Plans, maschinenlesbar (P11-W)
   - ../docs/concepts/PHASE10_5_CLOSEOUT_HANDOVER.md  # 📕 Einstieg, Vormerkungen
   - ../docs/concepts/phase10_5_editor_4_1_plan.md    # 📗 Befunde F1–F14, Verträge §4
-updated: 2026-11-14 (B1.2 gebaut: Plex Sans 16 px, Lesebreite 46rem, zwei Flächentöne, tote Teile weg, Randbefund behoben) | 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot von 54, Gegenläufe kippen genau) | 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
+updated: 2026-11-15 (B1.2b Seitenränder: --seitenrand 48–128 px, --lesebreite 90rem als Obergrenze) | 2026-11-14 (B1.2 gebaut: Plex Sans 16 px, Lesebreite 46rem, zwei Flächentöne, tote Teile weg, Randbefund behoben) | 2026-11-14 (B1.1 gebaut: drei Oberflächen-Punkte, Writer-Probe 42 rot von 54, Gegenläufe kippen genau) | 2026-11-14 (B0.3 gebaut: Kopierskript, Staging-Platzhalter, Unit-Filter, sieben Befehle im Head; P11-3 wartet auf den Nikinger) | 2026-11-14 (B0.2 gemessen: Baseline-Tabelle, P11-2 ✅) | 2026-11-14 (B0.1 gebaut: Modulstatus, P11-1 ✅, Eurofleet-Kenntnisnahme als drei Zeilen) | 2026-11-14 (Entscheidungen des Nikingers nachgetragen; Feedback 5 am Bild bestätigt, alle fünf alten Branches gelöscht; C-Schritte als Sonnet-5.5-Agenten) | 2026-11-14 (Abschluss-Durchgang vor dem ersten Commit: 111 Anker, B0.3-Befehle korrigiert, neue Fallen in B1.3/B1.6/B1.9/B1.12–B1.16) | 2026-11-13 (angelegt — Planungssitzung P11: Plan in zwei Dateien, 89 Anker geprüft, nichts am Produkt gebaut)
 ---
 # Phase 11 — Editor in Writer-Optik
 
 > **Auftrag:** der Editor sieht aus wie ein Word- oder Writer-Dokument, die Datei bleibt Markdown. Tabellen bearbeitet man
 > wie in Excel. Danach folgt die Oberfläche festen Regeln. Block 1 wird als **`v4.1.0`** ausgeliefert; Zwischenstände gehen
-> nur auf die Probe-Instanz. **Stand: B1.2 gebaut (Schrift der Lesesicht, Lesebreite, zwei Flächentöne); B1.1 Ladeansicht, Rail-Fußzeile, Listenkopf; B1.0 Writer-Probe steht; B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
+> nur auf die Probe-Instanz. **Stand: B1.2b Seitenränder (2026-11-15); B1.2 gebaut (Schrift der Lesesicht, Lesebreite, zwei Flächentöne); B1.1 Ladeansicht, Rail-Fußzeile, Listenkopf; B1.0 Writer-Probe steht; B0.3 Code ✅, Ausführung beim Nikinger; am Produkt ist nichts gebaut.**
 
 ## Modulstatus
 
@@ -28,6 +28,7 @@ updated: 2026-11-14 (B1.2 gebaut: Plex Sans 16 px, Lesebreite 46rem, zwei Fläch
 | B1.0 | Probe-Fundament, kein Produktcode | Claude Code | ✅ 2026-11-14 |
 | B1.1 | Oberfläche: Ladeansicht, Rail, Listenkopf 🖼 | Claude Code | ✅ 2026-11-14 |
 | B1.2 | Typografie und Flächen 🖼 | Claude Code | ✅ 2026-11-14 |
+| B1.2b | Seitenränder (Nikinger 2026-11-15) | Sonnet 5.5 | ✅ 2026-11-15 |
 | B1.3 | Renderer-Fassade und Sicherheit (marked 18.1.3) | Ausführer | ⬜ |
 | B1.4 | Erweiterungen und Konformität | Ausführer | ⬜ |
 | B1.5 | Editor-Modus = Wahrheit | Ausführer | ⬜ |
@@ -180,15 +181,21 @@ Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Z
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-14 (B1.2 gebaut: Schrift der Lesesicht, Lesebreite 46rem, zwei Flächentöne, tote Teile weg)
+## Session stopped — 2026-11-15 (B1.2b Seitenränder: Spalte füllt die Fläche bis auf 48–128 px Rand)
 
-**Ergebnis.** `schrift`, `flaechen`, `tabelle_breite` sind in Chromium 151 und Firefox 153 grün (Writer-Probe 40 rot von 54, 0 Abweichungen); `klick30` 36/36 in beiden, `tastenkosten` Median 1,6 ms (Firefox 2) bei p95 3 ms. Die drei Gegenläufe `mono_zurueck`, `vier_toene`, `tabelle_ohne_scroll` kippen in beiden Browsern genau ihre Zelle (Belege je ≈ 6,5 KB, ohne Rohdaten). Darstellungs-Probe 26 rot, 0 Abweichungen, Beleg zurückgesetzt (nur Zeitwerte und ein `cursor_draussen` 15→14 durch die neue Schrift). Schrittbasis `b009698`. P11-7, P11-18, P11-22 ✅.
-**Gebaut.** `app.css`: `.CodeMirror` Plex Sans `--fs-body`, Zeilenhöhe **26 px** (1,6 × 16 gerundet; das feste px bleibt, sonst springen Zeilen, der Wächter `test_knopfleiste_word` verlangt px), Überschriften `--fs-page/-title/-body`, `.cm-header` und `.cm-comment` mit `line-height: 0`, Code Plex Mono 13 px · `--lesebreite: 46rem` an `.CodeMirror-lines` (content-box, mittig), `.editor__textarea` und `.preview` (Padding-Formel) · `.preview:not(.sfx-tabelle) table` scrollt in sich · `--leiste`, `--panel-body` = `--editor-bg`, Kopfdaten und Anhängen auf `--leiste` (vorher fünf Töne, jetzt zwei) · tot: `#editor-preview`, `editorPreviewEl`, `.toolbar-btn--wide`. `editor.js`: `cm.refresh()` nach `document.fonts.ready` (V225; Abweichung vom Pfad „nur tote Teile“, anders nicht machbar). Tests: `test_b1_2_typografie.py` (7); nachgezogen: `test_static_routes.py` (zwei Leisten-Wächter), Docstring in `test_knopfleiste_word.py`. Spec: `GRUEN_SEIT`, Stand B1.2, drei Gegenläufe.
-**Randbefund (behoben).** Das abgeschnittene Zeichen war `.version-band__number` („v1“): `.CodeMirror` ist `position: relative` und lag über der Nummer, nur ein Strich am Rand blieb. Jetzt `z-index: 1`, `pointer-events: none`; im Bild steht „v1“ ganz. Die Nummer liegt im Rand links neben der Textspalte.
-**V225.** Sprung auf Zeile 1500 in `27_gross` landet im Bild (Zeile 1485–1513 sichtbar, Cursorzeile mittig), mit `cm.scrollIntoView` und mit `scrollTo(heightAtLine)`; Klicks 36/36.
-**Lesebreite 46rem** (736 px, rund 85 Zeichen): am Bild bleibt die breite Tabelle in beiden Sichten im Rahmen und scrollt, Absätze brechen ruhig um; Editor und Lesesicht haben gemessen die gleiche Spalte (736 px, Mitte um 6 px versetzt wegen des Editor-Randes). Lesesicht vorher 1312 px und Tabelle 1407 px.
-**Bilder** (`docs/screenshots/p11_b1_2_*`, 2x, jedes gelesen). `02_notiz_oben_vorher`: Plex Mono 13 px über die ganze Breite, Überschriften klein, links ein heller Randstreifen · `_nachher`: Plex Sans, Textspalte mittig, Überschriften 22/18/16, eine Fläche · `02_notiz_unten_vorher`: Tabellenende, Code und Schluss in Mono, links unten ein Strich · `_nachher`: Tabelle in der Spalte abgeschnitten (scrollt), Code Mono 13 px, „v1“ unten links · `27_gross_1500_vorher`/`_nachher`: Zeile 1296 mit Cursor mittig, Mono links gegen Plex Sans mittig · `lesesicht_vorher`: Text und Tabelle über die volle Breite · `_nachher`: Spalte 736 px, Tabelle begrenzt.
-**Befunde ohne Eingriff.** Listenebene 3 im Editor lila (CM-Standard `cm-keyword`, Theme in B1.5) · Lesesicht zeigt die Unterpunkte als Absatz „- Untergeordneter …“ (Vor-Escapen, B1.3) · `.cm-strong` 700 wird auf 620 der Variablenschrift begrenzt (wie die Lesesicht).
-**Messung.** `pytest` 2037 grün, 6:38 (nach der letzten Änderung; der erste Volllauf hatte zwei rote alte Leisten-Wächter, nachgezogen) · `doc_health` 0 · `ui_budget` 6/6 (239,8 / 74,0 / 255,0 KB) · `plan_anker.py` Exit 0 für alle offenen Schritte, B1.2 `erledigt`.
-**P11-33.** Sonnet 5.5, Effort high, Wanduhr 18:57–19:34 (2026-11-14), Eingriffe 0, kein Auslöser aus §2.3.
-**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), Startauftrag im Head.
+**Ergebnis.** Auf Nikingers Rückmeldung („Ränder ziemlich groß") ist `--lesebreite` nur noch die **Obergrenze 90rem** (vorher feste 46rem); neu `--seitenrand: clamp(3rem, 7vw, 8rem)`. Regel: Rand je Seite = `max(--seitenrand, (Breite − Lesebreite) / 2)`; die Spalte füllt die Fläche und wird erst ab 90rem mittig begrenzt. Umgesetzt in `app.css` für `.CodeMirror-lines` und `.editor__textarea` (Padding `--seitenrand`, `max-width` + `margin: 0 auto`) und `.preview` (`max(var(--seitenrand), …)`). Zusätzlich `.editor__body { padding-left: 0 }`: die 12 px davor machten die linke Editorkante 12 px weiter als die der Lesesicht (> ±8). Wächter `test_editor_und_lesesicht_teilen_die_lesebreite` auf 90rem und `--seitenrand` umgestellt (mit 46rem rot).
+**Messung** (Wegwerf-Instanz, `02_notiz`, Abstand Detail-Kante → Text links / Text → Fensterrand rechts; Chromium 151 und Firefox 153 identisch):
+
+| Fenster | Editor L/R | Lesesicht L/R | Spalte |
+|---|---|---|---|
+| 1440 × 900 | 101 / 101 | 101 / 101 | 998 |
+| 1600 × 900 | 112 / 112 | 112 / 112 | 1136 |
+| 1920 × 1080 | 128 / 128 | 128 / 128 | 1424 |
+| 2560 × 1440 | 440 / 440 | 440 / 440 | 1440 (= 90rem) |
+
+Vorher (Chromium): Spalte 736 px, Abstände 238/226 bis 798/786. Linke Textkante Editor = Lesesicht (0 px Abweichung).
+**Writer-Probe** beide Browser: 40 rot von 54, 0 Abweichungen; `klick30` 36/36, `schrift`, `flaechen`, `tabelle_breite`, `tastenkosten` grün, `kante` wie zuvor (rot, B1.5). `tabelle_breite` hat Zähne: Widget 1136 px, Inhalt 1407 (Chromium) / 1359 (Firefox), Seite nicht breiter. Gegenlauf `tabelle_ohne_scroll` kippt genau `tabelle_breite` (beide Browser). Beleg `p11_writer_probe.json` mit neuen x-Werten nachgezogen. Darstellungs-Probe: 26 rot, 0 Abweichungen (Beleg nur Zeitwerte, zurückgesetzt).
+**Bilder** (`docs/screenshots/p11_b1_2b_*`, 2x Chromium, jedes gelesen): `editor1440_vorher`: schmale Spalte mit breiten dunklen Flächen links und rechts · `_nachher`: Text beginnt ca. 100 px vom Rand der Fläche, Zeilen länger · `editor1920_vorher`/`_nachher`: Spalte 736 → 1424 px, die breite Tabelle steht jetzt vollständig im Bild · `lese1920_vorher`/`_nachher`: Lesesicht gleiche linke Kante wie der Editor, Tabelle ohne Scrollen.
+**Messung Suite.** `pytest` 2037 grün, 7:20 (nach der letzten Änderung) · `doc_health`, `ui_budget`, `plan_anker.py` grün.
+**P11-33.** Sonnet 5.5, medium, Wanduhr 09:15–09:45 (2026-11-15), Eingriffe 0.
+**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), unverändert.

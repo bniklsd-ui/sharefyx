@@ -77,7 +77,11 @@
   /* P11 B1.2: die gemeinsame **Lesebreite** von Editor und Lesesicht (Spalte des Textes, ohne
    * Rand). 46rem = 736 px bei 16 px Schrift, rund 85 Zeichen Plex Sans: breit genug fuer die
    * Tabellen, die sonst frueh scrollen, schmal genug fuer eine ruhige Zeile. */
-  --lesebreite:    46rem;
+  --lesebreite:    90rem;
+  /* [2026-11-15, B1.2b, Nikinger: "die Raender sind ziemlich gross"] Die Spalte fuellt die Flaeche
+   * bis auf den **Seitenrand** (48-128 px, 7 vw) und wird erst ab `--lesebreite` = 90rem (Obergrenze,
+   * vorher feste 46rem) mittig begrenzt. Rand je Seite = max(--seitenrand, (Breite - Lesebreite) / 2). */
+  --seitenrand:    clamp(3rem, 7vw, 8rem);
   --editor-text:   var(--text);
   --editor-faint:  var(--text-faint);
   --editor-link:   var(--accent);
@@ -1527,7 +1531,7 @@ select.input:focus {
    * `--lesebreite`, mittig; der Rest ist Rand. Das Padding statt `max-width` am Inhalt, weil
    * der Scrollbalken so am Rand der Flaeche bleibt und Bloecke mit eigenem `margin` (`p`, `h1`)
    * sich nicht gegen `margin: auto` wehren. Schmaler als die Lesebreite: 24 px wie vorher. */
-  padding: calc(var(--space) * 3) max(calc(var(--space) * 3), calc((100% - var(--lesebreite)) / 2));
+  padding: calc(var(--space) * 3) max(var(--seitenrand), calc((100% - var(--lesebreite)) / 2));
   line-height: 1.6;
 }
 
@@ -1976,6 +1980,10 @@ select.input:focus {
      Gleicher Wert, aber Token-basiert -- bleibt konsistent mit dem 8-px-Raster
      (Monet, F20), auch wenn --space je nach Phase irgendwann mal anders gewählt wird. */
   padding-left: calc(var(--space) * 1.5);
+  /* [2026-11-15, B1.2b] Der Seitenrand (>= 48 px) haelt den Text laengst vom Versionsband
+     (3 px) fern; die 12 px davor machten den linken Rand des Editors 12 px breiter als den der
+     Lesesicht (Abnahme: gleiche linke Textkante +-8 px). */
+  padding-left: 0;
 }
 .version-band {
   position: absolute;
@@ -2014,7 +2022,7 @@ select.input:focus {
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.6;
-  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) var(--seitenrand);
   /* F21 (Phase 8 Block C C5): Editor-Body zentriert, kein Vollbreiten-Flattern. `margin: 0 auto`
      im Flex-Container mit `flex: 1` erzeugt symmetrische Raender. [2026-11-14, P11 B1.2] Die
      Breite folgt jetzt dem Token `--lesebreite` (vorher 72ch), wie der Editor selbst und die
@@ -2075,7 +2083,7 @@ select.input:focus {
   box-sizing: content-box;
   max-width: var(--lesebreite);
   margin: 0 auto;
-  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  padding: calc(var(--space) * 2) var(--seitenrand);
 }
 .CodeMirror-cursor { border-left: 2px solid var(--editor-text); }
 .CodeMirror-selected { background: var(--editor-select); }

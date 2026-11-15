@@ -41,7 +41,14 @@ def test_der_editor_traegt_die_schrift_der_lesesicht():
 
 def test_editor_und_lesesicht_teilen_die_lesebreite():
     css = _ohne_kommentare(_lies("app.css"))
-    assert re.search(r"--lesebreite:\s*46rem;", css)
+    # [2026-11-15, B1.2b, Nikinger: "die Raender sind ziemlich gross"] `--lesebreite` ist nur noch die
+    # Obergrenze (90rem, vorher feste 46rem); darunter fuellt die Spalte die Flaeche bis auf
+    # `--seitenrand` (48-128 px). Mit dem alten Wert 46rem waere dieser Waechter rot.
+    assert re.search(r"--lesebreite:\s*90rem;", css)
+    assert re.search(r"--seitenrand:\s*clamp\(3rem,\s*7vw,\s*8rem\);", css)
+    for sel in (".CodeMirror-lines", ".editor__textarea"):
+        assert "var(--seitenrand)" in _regel(css, sel), sel
+    assert "max(var(--seitenrand)" in _regel(css, ".preview")
     assert "max-width: var(--lesebreite)" in _regel(css, ".CodeMirror-lines")
     assert "margin: 0 auto" in _regel(css, ".CodeMirror-lines")
     assert "max-width: var(--lesebreite)" in _regel(css, ".editor__textarea")
