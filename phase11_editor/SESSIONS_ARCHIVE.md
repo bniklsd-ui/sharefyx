@@ -5,7 +5,7 @@ read-when: beim Audit, wenn der Stand eines früheren Blocks dieser Phase gebrau
 detail: L3
 up: ./CLAUDE.md
 down:
-updated: 2026-11-15 (P11 B1.2b: Größenangaben Head und Session-Archiv nachgezogen) | 2026-11-14 (B1.2: Session-Block B1.1 rotiert) | 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
+updated: 2026-11-15 (Orchestrierung beendet: Session-Block B1.2b rotiert) | 2026-11-15 (P11 B1.2b: Größenangaben Head und Session-Archiv nachgezogen) | 2026-11-14 (B1.2: Session-Block B1.1 rotiert) | 2026-11-14 (B1.1: Session-Block B1.0 rotiert) | 2026-11-14 (B0.3: Session-Block B0.2 rotiert) | 2026-11-14 (B0.2: Session-Block B0.1 rotiert)
 ---
 # Phase 11 — Session-Archiv
 
@@ -17,6 +17,25 @@ Phase-Head (Rotationsregel ab Tag 1, `scripts/rotate_session_block.sh`). Wer ein
 sucht, findet ihn hier — nicht im Head.
 
 **Größe:** jeder Block ist auf **4 KiB** begrenzt (Lock P11-T, wie P10.5-T), der Head auf 40.960 B.
+
+## Session stopped — 2026-11-15 (B1.2b Seitenränder: Spalte füllt die Fläche bis auf 48–128 px Rand)
+
+**Ergebnis.** Auf Nikingers Rückmeldung („Ränder ziemlich groß") ist `--lesebreite` nur noch die **Obergrenze 90rem** (vorher feste 46rem); neu `--seitenrand: clamp(3rem, 7vw, 8rem)`. Regel: Rand je Seite = `max(--seitenrand, (Breite − Lesebreite) / 2)`; die Spalte füllt die Fläche und wird erst ab 90rem mittig begrenzt. Umgesetzt in `app.css` für `.CodeMirror-lines` und `.editor__textarea` (Padding `--seitenrand`, `max-width` + `margin: 0 auto`) und `.preview` (`max(var(--seitenrand), …)`). Zusätzlich `.editor__body { padding-left: 0 }`: die 12 px davor machten die linke Editorkante 12 px weiter als die der Lesesicht (> ±8). Wächter `test_editor_und_lesesicht_teilen_die_lesebreite` auf 90rem und `--seitenrand` umgestellt (mit 46rem rot).
+**Messung** (Wegwerf-Instanz, `02_notiz`, Abstand Detail-Kante → Text links / Text → Fensterrand rechts; Chromium 151 und Firefox 153 identisch):
+
+| Fenster | Editor L/R | Lesesicht L/R | Spalte |
+|---|---|---|---|
+| 1440 × 900 | 101 / 101 | 101 / 101 | 998 |
+| 1600 × 900 | 112 / 112 | 112 / 112 | 1136 |
+| 1920 × 1080 | 128 / 128 | 128 / 128 | 1424 |
+| 2560 × 1440 | 440 / 440 | 440 / 440 | 1440 (= 90rem) |
+
+Vorher (Chromium): Spalte 736 px, Abstände 238/226 bis 798/786. Linke Textkante Editor = Lesesicht (0 px Abweichung).
+**Writer-Probe** beide Browser: 40 rot von 54, 0 Abweichungen; `klick30` 36/36, `schrift`, `flaechen`, `tabelle_breite`, `tastenkosten` grün, `kante` wie zuvor (rot, B1.5). `tabelle_breite` hat Zähne: Widget 1136 px, Inhalt 1407 (Chromium) / 1359 (Firefox), Seite nicht breiter. Gegenlauf `tabelle_ohne_scroll` kippt genau `tabelle_breite` (beide Browser). Beleg `p11_writer_probe.json` mit neuen x-Werten nachgezogen. Darstellungs-Probe: 26 rot, 0 Abweichungen (Beleg nur Zeitwerte, zurückgesetzt).
+**Bilder** (`docs/screenshots/p11_b1_2b_*`, 2x Chromium, jedes gelesen): `editor1440_vorher`: schmale Spalte mit breiten dunklen Flächen links und rechts · `_nachher`: Text beginnt ca. 100 px vom Rand der Fläche, Zeilen länger · `editor1920_vorher`/`_nachher`: Spalte 736 → 1424 px, die breite Tabelle steht jetzt vollständig im Bild · `lese1920_vorher`/`_nachher`: Lesesicht gleiche linke Kante wie der Editor, Tabelle ohne Scrollen.
+**Messung Suite.** `pytest` 2037 grün, 7:20 (nach der letzten Änderung) · `doc_health`, `ui_budget`, `plan_anker.py` grün.
+**P11-33.** Sonnet 5.5, medium, Wanduhr 09:15–09:45 (2026-11-15), Eingriffe 0.
+**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), unverändert.
 
 ## Session stopped — 2026-11-14 (B1.2 gebaut: Schrift der Lesesicht, Lesebreite 46rem, zwei Flächentöne, tote Teile weg)
 

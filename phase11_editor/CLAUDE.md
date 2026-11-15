@@ -181,21 +181,11 @@ Neulauf der Probe: im Beleg `p105_ed41_darstellung_s2.json` änderten sich nur Z
 - **B1.15:** Begleite die Sichtung des Nikingers auf der Probe-Instanz: bereite die Befehle vor, nimm jeden Fund als nachgebaute Fixture mit Zelle auf und behebe ihn. Fertig, wenn der Nikinger P11-26 abnimmt.
 - **B1.16:** Bereite das Release `v4.1.0` nach §2.4 vor (D0–D3) und lies nach dem Deploy des Nikingers die echte `health_gate`-Ausgabe in den Session-Block. Du deployst nicht selbst.
 
-## Session stopped — 2026-11-15 (B1.2b Seitenränder: Spalte füllt die Fläche bis auf 48–128 px Rand)
+## Session stopped — 2026-11-15 (Orchestrierung beendet: B0.1–B1.2b gebaut und geprüft — nächster Schritt B1.3 beim Ausführer)
 
-**Ergebnis.** Auf Nikingers Rückmeldung („Ränder ziemlich groß") ist `--lesebreite` nur noch die **Obergrenze 90rem** (vorher feste 46rem); neu `--seitenrand: clamp(3rem, 7vw, 8rem)`. Regel: Rand je Seite = `max(--seitenrand, (Breite − Lesebreite) / 2)`; die Spalte füllt die Fläche und wird erst ab 90rem mittig begrenzt. Umgesetzt in `app.css` für `.CodeMirror-lines` und `.editor__textarea` (Padding `--seitenrand`, `max-width` + `margin: 0 auto`) und `.preview` (`max(var(--seitenrand), …)`). Zusätzlich `.editor__body { padding-left: 0 }`: die 12 px davor machten die linke Editorkante 12 px weiter als die der Lesesicht (> ±8). Wächter `test_editor_und_lesesicht_teilen_die_lesebreite` auf 90rem und `--seitenrand` umgestellt (mit 46rem rot).
-**Messung** (Wegwerf-Instanz, `02_notiz`, Abstand Detail-Kante → Text links / Text → Fensterrand rechts; Chromium 151 und Firefox 153 identisch):
-
-| Fenster | Editor L/R | Lesesicht L/R | Spalte |
-|---|---|---|---|
-| 1440 × 900 | 101 / 101 | 101 / 101 | 998 |
-| 1600 × 900 | 112 / 112 | 112 / 112 | 1136 |
-| 1920 × 1080 | 128 / 128 | 128 / 128 | 1424 |
-| 2560 × 1440 | 440 / 440 | 440 / 440 | 1440 (= 90rem) |
-
-Vorher (Chromium): Spalte 736 px, Abstände 238/226 bis 798/786. Linke Textkante Editor = Lesesicht (0 px Abweichung).
-**Writer-Probe** beide Browser: 40 rot von 54, 0 Abweichungen; `klick30` 36/36, `schrift`, `flaechen`, `tabelle_breite`, `tastenkosten` grün, `kante` wie zuvor (rot, B1.5). `tabelle_breite` hat Zähne: Widget 1136 px, Inhalt 1407 (Chromium) / 1359 (Firefox), Seite nicht breiter. Gegenlauf `tabelle_ohne_scroll` kippt genau `tabelle_breite` (beide Browser). Beleg `p11_writer_probe.json` mit neuen x-Werten nachgezogen. Darstellungs-Probe: 26 rot, 0 Abweichungen (Beleg nur Zeitwerte, zurückgesetzt).
-**Bilder** (`docs/screenshots/p11_b1_2b_*`, 2x Chromium, jedes gelesen): `editor1440_vorher`: schmale Spalte mit breiten dunklen Flächen links und rechts · `_nachher`: Text beginnt ca. 100 px vom Rand der Fläche, Zeilen länger · `editor1920_vorher`/`_nachher`: Spalte 736 → 1424 px, die breite Tabelle steht jetzt vollständig im Bild · `lese1920_vorher`/`_nachher`: Lesesicht gleiche linke Kante wie der Editor, Tabelle ohne Scrollen.
-**Messung Suite.** `pytest` 2037 grün, 7:20 (nach der letzten Änderung) · `doc_health`, `ui_budget`, `plan_anker.py` grün.
-**P11-33.** Sonnet 5.5, medium, Wanduhr 09:15–09:45 (2026-11-15), Eingriffe 0.
-**Nächster Schritt.** B1.3 (Renderer-Fassade und Sicherheit, Ausführer), unverändert.
+**Ergebnis.** Diese Sitzung (Planung und Orchestrierung, Claude Code) ließ B0.1–B0.3, B1.0–B1.2 und B1.2b von Sonnet-5.5-Agenten bauen, einzeln nacheinander, und prüfte jeden Commit nach (Trailer, Anker, `doc_health`, Reste auf der VM, Suite). Abnahme **7 ✅ · 27 ⬜ von 34**. `pytest` 2037 grün am Stand `94be45a` (Code seitdem unverändert) · `doc_health` 0 · Writer-Probe 40 rot von 54, 0 Abweichungen, beide Browser.
+**Entschieden (Nikinger 2026-11-14/15).** Feedback 5 = Variante A · B1.13-Glyphen-Download frei · V227 so lassen · alte Branches gelöscht · Regel „Sichtung zuerst als Bild" zum Closeout · C-Schritte = Sonnet-5.5-Agenten (Standard medium, bis high) · Seitenränder 48–128 px (B1.2b).
+**Nachzüge der Orchestrierung.** `*.bak` ignoriert · Gegenlauf-Belege ohne Rohdaten (56 → 6,5 KB, Wächter) · eingefrorene Kartenzeilen als Fehlbild · Nachtrag B1.7 (Zelle `ebenen` braucht wieder die 16-px-Bedingung) · Nachtrag B1.3 (Tabellen der Lesesicht scrollen am `table`) · Regelkandidat Block 2 (scrollende Flächen zeigen, dass sie scrollen).
+**Lehren für die nächsten Agenten.** Volle Suite nach der **letzten** Änderung · nie `git add -A` · nach der Rotation `.bak` löschen · Größenangaben nur für eigene Dateien, Selbstangabe der Karte prüfen.
+**Nächster Schritt.** **B1.3** — Ausführer opencode mit MiniMax M3.1 Flash (Rückfall P11-I), Startauftrag oben (Rahmen + B1.3). **Vorher beim Nikinger:** Eurofleet Bedarf 2 und 3 klären (Kontextgrenze ≤ 200.000, Kontingent). marked 18.1.3 liegt im npm-Cache (`npm pack … --offline`, kein Netz). Danach B1.4, B1.5 (Ausführer), dann B1.6 (Claude Code als Sonnet-Agent). Ebenfalls beim Nikinger: die sieben B0.3-Befehle (Probe-Instanz; nötig spätestens vor B1.15).
+**P11-33.** Orchestrierung Opus 5.5. Agenten Sonnet 5.5: B0.1 high · B0.2 medium · B0.3 high · B1.0 high (1 Eingriff: Fortsetzung nach dem 5-h-Limit) · B1.1 medium · B1.2 high · B1.2b medium; Wanduhr je Schritt im Archiv.

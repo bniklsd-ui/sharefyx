@@ -30,7 +30,7 @@ updated: 2026-11-15 (P11 B1.2b: Größenangaben nachgezogen) | 2026-11-14 (P11 B
 
 - [docs/INDEX.md](./INDEX.md) — 🔗 **diese Karte** (L0) · **10.393 B — unter dem 40-KiB-Softcap** (V145 ✅) · die Karten-Chronik steht in `docs/INDEX_ENTRIES_ARCHIVE.md` · **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
 - [docs/INDEX_ABGESCHLOSSEN.md](./INDEX_ABGESCHLOSSEN.md) — 📦 **32.577 B** · L0, Teil 2 (diese Karte ist Teil 1, laufende Phase; Grenze 32.960 B): die Kartenzeilen aller abgeschlossenen Phasen (P1–P10.5), verbatim aus dieser Karte; jede `.md` steht in genau einer der beiden Karten (P11 B0.1)
-- [CLAUDE.md](../CLAUDE.md) — 📗 **38584 B** (vor der Rotation 114.771 B) · Wurzel-Regelwerk: Kernprinzip der dumme Server, **neun Hard Rules**, Working style, Doku-Hygiene und **Current state** (Session-Bloecke, newest-first, **kein** Ein-Block-Limit — P9-A). **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
+- [CLAUDE.md](../CLAUDE.md) — 📗 **38743 B** (vor der Rotation 114.771 B) · Wurzel-Regelwerk: Kernprinzip der dumme Server, **neun Hard Rules**, Working style, Doku-Hygiene und **Current state** (Session-Bloecke, newest-first, **kein** Ein-Block-Limit — P9-A). **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
 - [README.md](../README.md) — 📗 ~7KB · human overview + machine setup (venv, keyring, run, smoke test); **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
 - [ROADMAP.md](../ROADMAP.md) — 📗 **28744 B** · Phasen 1–11, Scope, Status (LG-6: Phase 8.5 → `ROADMAP_ARCHIVE.md`) · **Nachtrag: `docs/INDEX_ENTRIES_ARCHIVE.md`**
 - [docs/ROADMAP_ARCHIVE.md](./ROADMAP_ARCHIVE.md) — 📦 **11.544 B** · abgeschlossene Roadmap-Abschnitte, verbatim
@@ -43,8 +43,8 @@ updated: 2026-11-15 (P11 B1.2b: Größenangaben nachgezogen) | 2026-11-14 (P11 B
 
 ## Phase 11 — 🔄 geplant 2026-11-13 (Editor in Writer-Optik; B0.1 erledigt, nächster Schritt B0.2)
 
-- [phase11_editor/CLAUDE.md](../phase11_editor/CLAUDE.md) — 🔄 22.498 B · Head: Modulstatus, Abnahme P11-1–34, Startaufträge
-- [phase11_editor/SESSIONS_ARCHIVE.md](../phase11_editor/SESSIONS_ARCHIVE.md) — 📦 20.373 B · ältere Session-Blöcke des Phase-11-Heads, verbatim, newest-first
+- [phase11_editor/CLAUDE.md](../phase11_editor/CLAUDE.md) — 🔄 21.984 B · Head: Modulstatus, Abnahme P11-1–34, Startaufträge
+- [phase11_editor/SESSIONS_ARCHIVE.md](../phase11_editor/SESSIONS_ARCHIVE.md) — 📦 23.096 B · ältere Session-Blöcke des Phase-11-Heads, verbatim, newest-first
 - [docs/concepts/phase11_editor_plan.md](./concepts/phase11_editor_plan.md) — 📕 ~37KB · Plan P11, Rahmen: Locks P11-A–W, Abnahme, [VERIFY] ab V220
 - [docs/concepts/phase11_editor_plan_block1.md](./concepts/phase11_editor_plan_block1.md) — 📕 ~73KB · Plan P11, Block 0 + 1: Schritte, Anker, Startaufträge
 - [docs/concepts/eurofleet_stand_2026-11-08.md](./concepts/eurofleet_stand_2026-11-08.md) — 📗 ~8KB · Notiz von eurofleet: Ausführer, Kontingent, Harness
