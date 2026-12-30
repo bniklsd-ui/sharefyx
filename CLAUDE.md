@@ -15,6 +15,8 @@ updated: 2026-11-07 (Closeout P10.5: Phase 10.5 ✅ — 86 ✅ · 0 ⚠️ · 0 
 ---
 # CLAUDE.md — Project Instructions
 
+> **Hinweis von Eurofleet (30.12.2026):** Für dieses Projekt liegt eine offene Aufgabe in Sharefyx (Tags `eurofleet`, `hinweis`). Bitte beim nächsten Arbeiten ansehen.
+
 > Read this file before doing anything in this repository.
 > It is the single source of truth for project rules, conventions, and current state.
 
